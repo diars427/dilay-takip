@@ -153,13 +153,15 @@ table.tb{border-collapse:collapse;width:100%}table.tb td,table.tb th{padding:7px
   .pq-bos{display:block!important;border-left:1px dashed #888;min-height:260px;color:#888}
   .pq .chip{border:1px solid #999;background:#fff!important;color:#000!important}
   .soru{border:0;padding:0}
-}.pdfkap{width:190mm;background:#fff;color:#000;font:13px/1.45 system-ui,"Segoe UI",sans-serif;padding:0}
+}.pdfkap{width:194mm;background:#fff;color:#000;font:13px/1.45 system-ui,"Segoe UI",sans-serif;padding:0}
 .pdfkap .baski-baslik{display:block!important;font-weight:800;font-size:15px;margin:0 0 8px}
-.pdfkap .cevapanahtar{display:block!important;break-before:page;page-break-before:always}
+.pdfkap .cevapanahtar{display:block!important;padding-top:2px}
+.pdfkap .cevapanahtar h3{margin:0 0 8px;break-after:avoid;page-break-after:avoid}
 .pdfkap .pq{display:grid!important;grid-template-columns:58% 42%;border:1px solid #999;border-radius:6px;background:#fff;margin-bottom:8px;break-inside:avoid;page-break-inside:avoid}
-.pdfkap .pq-sol{padding:8px}.pdfkap .pq-bos{display:block!important;border-left:1px dashed #888;min-height:240px;color:#888;padding:8px}
+.pdfkap .pq-sol{padding:8px}.pdfkap .pq-bos{display:block!important;border-left:1px dashed #888;min-height:220px;color:#888;padding:8px}
 .pdfkap .notk{background:#fff;border:1px solid #bbb;border-radius:6px;padding:10px;margin-bottom:8px;break-inside:avoid;color:#000}
 .pdfkap .chip{border:1px solid #999;background:#fff!important;color:#000!important}.pdfkap .mut{color:#555!important}
+.pdfkap .pdfsayfa{width:194mm;box-sizing:border-box;overflow:hidden}
 /* bugun: yan yana sutunlar */
 .bgust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .bst{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:8px 11px;min-width:0}
@@ -235,7 +237,7 @@ const PB = parseD(AYAR.programBaslangic), TYT = parseD(AYAR.sinavTYT), AYT = par
 const ILK = haftaBas(PB), SON = haftaBas(TYT);
 const POM = AYAR.pomSaat.map(s => { const a = s.split(':'); return +a[0] * 60 + +a[1]; });
 const POM2 = (AYAR.pomSaatYeni || AYAR.pomSaat).map(s => { const a = s.split(':'); return +a[0] * 60 + +a[1]; });
-const pomYeniMi = d => !!AYAR.pomYeniBas && dk(d) >= AYAR.pomYeniBas && gi(d) !== 6;
+const pomYeniMi = d => !!AYAR.pomYeniBas && dk(d) >= AYAR.pomYeniBas;
 // yeni program bu tarihte baslar; oncesi eski program (her gun 12 pomodoro, ayni saatler)
 const YENI_PROG = parseD(AYAR.yeniProgram || '2026-11-18'), yeniMi = d => gunOf(d) >= YENI_PROG;
 // her gun 12 pomodoro, saatler her gun ayni (30 Kasim 2026'dan itibaren Pazar da dahil)
@@ -521,7 +523,7 @@ function cizHafta() {
 const GUN_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const OZ = k => B.get('ozel', k);
 const progGun = d => ((yeniMi(d) ? (OZ('programOnceki') && dk(d) < (OZ('programOncekiBit') || '') ? OZ('programOnceki') : OZ('program')) : (OZ('programEski') || OZ('program'))) || {})[GUN_EN[gi(d)]] || [];
-// ilac saati: 30 Kasimdan itibaren Pzt-Cmt yeni saat (SaatYeni), Pazar ve oncesi eski
+// ilac saati: 30 Kasimdan itibaren her gun (Pazar dahil) yeni saat (SaatYeni), oncesi eski
 const ilacSaat = (x, d) => x.SaatYeni && pomYeniMi(d) ? x.SaatYeni : x.Saat;
 const pad2 = n => String(n).padStart(2, '0');
 const anahtarZ = z => z.getFullYear() + pad2(z.getMonth() + 1) + pad2(z.getDate()) + pad2(z.getHours()) + pad2(z.getMinutes());
@@ -1073,7 +1075,7 @@ function cizIlacT() {
     }).join('');
     topDue += due; topAl += al;
     const y = due ? Math.round(100 * al / due) : null;
-    return `<tr><th class="ilad">${esc(x.Ad)}<div class="mut sm">${x.SaatYeni ? `Pzt–Cmt ${x.SaatYeni} · Paz ${x.Saat}` : x.Saat}${y == null ? '' : ` · <b style="color:${y >= 80 ? 'var(--g2)' : y >= 50 ? 'var(--gold)' : 'var(--r2)'}">%${y}</b>`}</div></th>${tds}</tr>`;
+    return `<tr><th class="ilad">${esc(x.Ad)}<div class="mut sm">${x.SaatYeni || x.Saat}${y == null ? '' : ` · <b style="color:${y >= 80 ? 'var(--g2)' : y >= 50 ? 'var(--gold)' : 'var(--r2)'}">%${y}</b>`}</div></th>${tds}</tr>`;
   }).join('');
   const ty = topDue ? Math.round(100 * topAl / topDue) : null, buHafta = dk(ilacHafta) === dk(haftaBas(bg));
   return `<div class="card"><div class="row"><h2>İlaç takibi</h2><span class="sp"></span>
@@ -1935,16 +1937,60 @@ async function pdfIndir() {
   catch (e) { toast('PDF aracı yüklenemedi (internet gerekiyor).'); return; }
   const parcalar = [...document.querySelectorAll('#app .baski-baslik, #app .pq:not(.basma), #app .notk, #app .cevapanahtar')];
   if (!parcalar.length) { toast('İndirilecek bir şey yok.'); return; }
-  const k = document.createElement('div'); k.className = 'pdfkap';
-  parcalar.forEach(p => { const c = p.cloneNode(true); c.querySelectorAll('.noprint,button,input,label.noprint,details').forEach(x => x.remove()); k.appendChild(c); });
   const bas = (parcalar.find(p => p.classList.contains('baski-baslik')) || {}).textContent || 'YKS';
   toast('PDF hazırlanıyor…');
+  // Olcum icin ekrandan gizli ama gercek genislikte kapsayici: kartlar ve Cevap Anahtari basligi sayfa ortasinda asla bolunmesin
+  const olc = document.createElement('div');
+  olc.className = 'pdfkap';
+  olc.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none';
+  const klonlar = parcalar.map(p => {
+    const c = p.cloneNode(true);
+    c.querySelectorAll('.noprint,button,input,label.noprint,details').forEach(x => x.remove());
+    olc.appendChild(c);
+    return c;
+  });
+  document.body.appendChild(olc);
   try {
-    await html2pdf().set({ margin: [8, 8, 10, 8], filename: bas.split('·')[0].trim().replace(/[^\wçğıöşüÇĞİÖŞÜ ]+/g, '').replace(/\s+/g, '-') + '.pdf',
-      image: { type: 'jpeg', quality: .92 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], before: ['.cevapanahtar'], avoid: ['.pq', '.notk', '.cevapanahtar li'] } }).from(k).save();
+    // Tum gorseller yuklensin ki yukseklikler kesin olsun
+    await Promise.all([...olc.querySelectorAll('img')].map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; })));
+    const pageW = olc.getBoundingClientRect().width || 733;
+    const maxH = Math.floor(pageW * (276 / 194)); // A4 ic yukseklik (297 - 8 - 10 - 3mm guvenlik)
+    const k = document.createElement('div');
+    k.className = 'pdfkap';
+    let cur = document.createElement('div'); cur.className = 'pdfsayfa';
+    let curH = 0;
+    const yeniSayfa = () => {
+      if (!cur.childNodes.length) return;
+      k.appendChild(cur);
+      const br = document.createElement('div'); br.className = 'html2pdf__page-break';
+      k.appendChild(br);
+      cur = document.createElement('div'); cur.className = 'pdfsayfa';
+      curH = 0;
+    };
+    klonlar.forEach(c => {
+      const h = Math.ceil(c.getBoundingClientRect().height) + 10;
+      if (c.classList.contains('cevapanahtar')) {
+        yeniSayfa();
+        cur.appendChild(c);
+        curH = h;
+        return;
+      }
+      if (curH > 0 && curH + h > maxH) yeniSayfa();
+      cur.appendChild(c);
+      curH += h;
+    });
+    if (cur.childNodes.length) k.appendChild(cur);
+    olc.remove();
+    await html2pdf().set({
+      margin: [8, 8, 10, 8],
+      filename: bas.split('·')[0].trim().replace(/[^\wçğıöşüÇĞİÖŞÜ ]+/g, '').replace(/\s+/g, '-') + '.pdf',
+      image: { type: 'jpeg', quality: .92 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['legacy'] }
+    }).from(k).save();
     toast('PDF indirildi.');
-  } catch (e) { toast('PDF oluşturulamadı: ' + e.message); }
+  } catch (e) { olc.remove(); toast('PDF oluşturulamadı: ' + e.message); }
 }
 /* ====== yapamadigim sorular ====== */
 let isaretMod = false;
@@ -2156,7 +2202,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 let yuklemeIstegi = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); yuklemeIstegi = e; });
 window.addEventListener('appinstalled', () => { yuklemeIstegi = null; if ($('#tardev')) return cizEkle('eklendi'); toast('Uygulama yüklendi. Ana ekrandaki Dilay Takip simgesinden açabilirsin.'); });
-function kuruluMu() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || GOMULU; }
+function kuruluMu() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || GOMULU || location.hostname === '127.0.0.1' || location.hostname === 'localhost' || location.search.includes('giris=1'); }
 const iPhoneMu = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 async function indir() {
   // tarayici yukleme penceresini biraz gec hazirlayabilir: kisa bekle

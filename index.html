@@ -214,7 +214,7 @@ main.oniz::before{content:'👁 Önizleme: paylaştığın kişiler uygulamayı 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="bulut.js"></script>
-<script src="kaynak-veri.js?v=29"></script>
+<script src="kaynak-veri.js?v=30"></script>
 <script src="deneme-veri.js"></script>
 <script>
 'use strict';
@@ -1136,7 +1136,7 @@ function kaynakPanelCiz() {
     if (r.sec) { rows += `<div class="kr bas">${esc(r.n)}</div>`; return; }
     const v = kval(b, i), ad = testAd(b, i), p = pl[ad];
     if (kpF === 'kalan' && v) return;
-    rows += `<div class="kr ${atanacak === ad ? 'sec' : ''}" data-t="${esc(ad)}"><span class="ck ${v ? 'on' : ''}">${v ? '✓' : ''}</span><div class="n">${esc(r.a || r.n)}${r.s === 'Kısmen' && !v ? ' <span class="chip y">yarım</span>' : ''}${p ? ` <span class="chip b">📅 ${tarihK(parseD(p.split('|')[0]))} #${p.split('|')[1]}</span>` : ''}</div><div class="p">${esc(r.p)}</div></div>`;
+    rows += `<div class="kr ${atanacak === ad ? 'sec' : ''}" data-t="${esc(ad)}"><span class="ck ${v ? 'on' : ''}">${v ? '✓' : ''}</span><div class="n">${esc(b.kisa ? r.n : (r.a || r.n))}${r.s === 'Kısmen' && !v ? ' <span class="chip y">yarım</span>' : ''}${p ? ` <span class="chip b">📅 ${tarihK(parseD(p.split('|')[0]))} #${p.split('|')[1]}</span>` : ''}</div><div class="p">${esc(r.p)}</div></div>`;
   });
   $('#kpanel').innerHTML = `<div class="kh"><div class="row"><b style="font-size:16px">📚 Kaynaktan test ata</b><span class="sp"></span><button class="btn sm" data-k="kapat">✕</button></div>
     <div class="mut sm">Bir teste dokun, sonra plandaki pomodoroya dokun (ya da sürükle). Test o pomodoronun ilk boş satırına yazılır.</div>
@@ -1348,7 +1348,7 @@ function kaynakCoklu() {
   if (b) b.rows.forEach((r, j) => {
     if (r.sec) { liste += `<div class="kr bas">${esc(r.n)}</div>`; return; }
     const v = kval(b, j), ad = testAd(b, j); if (kpF === 'kalan' && v) return;
-    liste += `<label class="kr"><input type="checkbox" data-kt="${esc(ad)}" ${pkSecim.has(ad) ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--acc)"><div class="n" style="${v ? 'color:var(--mut)' : ''}">${v ? '✓ ' : ''}${esc(r.a || r.n)}${pl[ad] ? ` <span class="chip b">📅 ${tarihK(parseD(pl[ad].split('|')[0]))}</span>` : ''}</div><div class="p">${esc(r.p)}</div></label>`;
+    liste += `<label class="kr"><input type="checkbox" data-kt="${esc(ad)}" ${pkSecim.has(ad) ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--acc)"><div class="n" style="${v ? 'color:var(--mut)' : ''}">${v ? '✓ ' : ''}${esc(b.kisa ? r.n : (r.a || r.n))}${pl[ad] ? ` <span class="chip b">📅 ${tarihK(parseD(pl[ad].split('|')[0]))}</span>` : ''}</div><div class="p">${esc(r.p)}</div></label>`;
   });
   box.style.display = 'block';
   box.innerHTML = `<div class="card" style="margin:8px 0;background:var(--p2)"><div class="row"><b>📚 Kaynaktan ekle</b><span class="mut sm">testleri işaretle, hepsi boş satırlara yazılsın</span><span class="sp"></span><button class="btn sm" data-m="kpikapat">✕</button></div>
@@ -1465,7 +1465,7 @@ function kitapAc(n) {
   b.rows.forEach((r, i) => {
     if (r.h) { rows += `<div class="trow sec" style="background:var(--acc);color:#fff;margin-top:10px"><div class="n">${esc(r.n)}</div><div class="p">${esc(r.p || '')}</div></div>`; return; }
     if (r.sec) { const ch = []; for (let j = i + 1; j < b.rows.length && !b.rows[j].b; j++) ch.push(j); const on = ch.filter(j => kval(b, j)).length; rows += `<div class="trow sec" data-ksec="${i}"><span class="cb ${on == ch.length ? 'on' : on ? 'mix' : ''}">${on == ch.length ? '✓' : on ? '–' : ''}</span><div class="n">${esc(r.n)} <span class="mut">${on}/${ch.length}</span></div><div class="p">${esc(r.p)}</div></div>`; }
-    else { const v = kval(b, i), pp = pl[testAd(b, i)]; rows += `<div class="trow ${r.child ? 'ch' : ''}" data-ki="${i}"><span class="cb ${v ? 'on' : (r.s == 'Kısmen' ? 'half' : '')}">${v ? '✓' : ''}</span><div class="n">${esc(r.a || r.n)}${r.t ? ' <span class="mut">• ' + esc(r.t) + '</span>' : ''}${(!v && r.s == 'Kısmen') ? ' <span class="chip y">yarım</span>' : ''}${pp ? ` <span class="chip b">📅 ${tarihK(parseD(pp.split('|')[0]))}</span>` : ''}</div><div class="p">${esc(r.p)}</div></div>`; }
+    else { const v = kval(b, i), pp = pl[testAd(b, i)]; rows += `<div class="trow ${r.child ? 'ch' : ''}" data-ki="${i}"><span class="cb ${v ? 'on' : (r.s == 'Kısmen' ? 'half' : '')}">${v ? '✓' : ''}</span><div class="n">${esc(b.kisa ? r.n : (r.a || r.n))}${r.t ? ' <span class="mut">• ' + esc(r.t) + '</span>' : ''}${(!v && r.s == 'Kısmen') ? ' <span class="chip y">yarım</span>' : ''}${pp ? ` <span class="chip b">📅 ${tarihK(parseD(pp.split('|')[0]))}</span>` : ''}</div><div class="p">${esc(r.p)}</div></div>`; }
   });
   $('#mbox').innerHTML = `<div class="mh"><span class="sp"></span><button class="btn" data-x="1">✕</button></div><div class="hd"><div class="cv" style="background-image:url('${b.cov}')"></div><div><h2 style="font-size:17px;margin-bottom:8px">${esc(b.name)}</h2><span class="chip" style="background:${c};color:#fff">${k}</span> <b style="font-size:22px">${p == null ? '' : '%' + p}</b><div class="bar" style="height:9px"><i style="width:${p || 0}%;background:${c}"></i></div></div></div>
     ${b.note ? `<div class="card"><h3>Durum</h3>${esc(b.note)}</div>` : ''}

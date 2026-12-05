@@ -550,11 +550,18 @@ function olaylar(gunSay) {
       let ad = /^P\d$/.test(e.k) ? e.e + '. Pomodoro başlıyor' : e.k === 'PRE' ? e.e + '. Pomodoro 1 dk sonra (MJ)' : e.k === 'S' ? 'Serbest mola (' + e.e + ' dk)' : (TR[e.k] || e.k);
       if (uy) ad = 'UYANIŞ: ' + ad + ' (MJ)';
       if (e.k === 'S') { const sp = SB[dk(d) + '|' + e.s]; if (sp) ad = 'Serbest mola: ' + sp + ' (1 saat)'; }
+      if (e.k === 'TM') { const eg = evGorev(d); if (eg) ad = 'Temizlik: ' + eg; }
       const k = anahtarZ(z) + '|' + e.k, at = !!AT[k];
       L.push({ z, kod: e.k, ad, ses: ses && !at, mj: mj && !at, k, atla: at, sb: e.k === 'S' ? dk(d) + '|' + e.s : '' });
     });
   }
   (AY2.ilaclar || []).forEach(x => { for (let o = 0; o <= gunSay; o++) { const d = addD(gunOf(now), o), [h, m] = ilacSaat(x, d).split(':').map(Number), z = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m); if (z <= now) continue; const k = anahtarZ(z) + '|IL:' + x.Id, at = !!AT[k]; L.push({ z, kod: 'IL', ad: 'İLAÇ: ' + x.Ad, ses: sesVarT('IL') && !at, mj: sesVarT('IL') && !at, k, atla: at }); } });
+  const suBg = +SB['SU|' + dk(gunOf(now))] || 0;
+  for (let o = 0; o <= gunSay; o++) {
+    const d = addD(gunOf(now), o);
+    if (!yeniMi(d)) continue;
+    SU_SAAT.forEach((sa, si) => { if (o === 0 && suBg >= si + 1) return; const [h, m] = sa.split(':').map(Number), z = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m); if (z <= now) return; const k = anahtarZ(z) + '|SU:' + si, at = !!AT[k]; L.push({ z, kod: 'SU', ad: '💧 SU: ' + (si + 1) + '. bardak', ses: sesVarT('SU') && !at, mj: false, k, atla: at }); });
+  }
   // rutin / yapacaklarim (saati olan, yapilmamis)
   for (let o = 0; o <= gunSay; o++) {
     const d = addD(gunOf(now), o);
@@ -569,6 +576,7 @@ function suAnBlok() {
   if (!once || !sonra) return null;
   const e = once.e; let ad = /^P\d$/.test(e.k) ? e.e + '. Pomodoro' : e.k === 'S' ? 'Serbest mola (' + e.e + ' dk)' : (TR[e.k] || e.k), yap = YP[/^P\d$/.test(e.k) ? 'P' : e.k] || '';
   if (e.k === 'S') { const sp = SB[dk(once.d) + '|' + e.s]; if (sp) { ad = 'Serbest mola: ' + sp; yap = '1 saat: ' + sp; } }
+  if (e.k === 'TM') { const eg = evGorev(once.d), td = temizlikDetay(once.d); if (eg) ad = 'Temizlik: ' + eg; if (td) yap = td; }
   if (gunSilindi(once.d)) { ad = 'Bu gün silindi'; yap = 'Bu gün takipten silindi: alarm yok'; }
   else if (olayDisi(once.d, e)) { ad += ' (kapalı)'; yap = 'Bu pomodoro kapalı'; }
   return { ad, yap, bas: once.z, son: sonra.z };
@@ -615,6 +623,7 @@ function cizBugun() {
     <section class="bcol"><div class="bch"><h3>Alarmlar</h3><a class="btn sm" href="#alarm">Tümü »</a></div><div class="bcl">${alarmListe(Y.slice(0, 25), true)}</div></section></div>
     <div class="bgrid bgrid2">
     <section class="bcol"><div class="bch"><h3>☕ Bugünün molaları</h3><span class="mut sm">TYT'ye ${k1} gün</span></div><div class="bcl">${molaGunluk(bg)}</div></section>
+    <section class="bcol"><div class="bch"><h3>💧 Su takibi</h3><span class="mut sm">Hedef 1 L</span></div>${suKutu(bg)}</section>
     ${masaustuMu() && !GOMULU ? `<section class="bcol"><div class="bch"><h3>🪟 Küçük pencereler</h3></div>${pencereTuslari()}</section>` : ''}</div>
     ${kopruNotu()}`;
   return h;
@@ -627,8 +636,8 @@ function ilacBugun() {
   }).join('') || '<div class="bos">İlaç tanımlı değil.</div>';
 }
 function alarmListe(Y, kisa) {
-  if (kisa) return Y.map(o => `<div class="br" style="${o.atla ? 'opacity:.55' : ''}"><span class="t" style="width:auto;min-width:44px">${gunOf(o.z) - gunOf(new Date()) ? GUN[gi(o.z)].slice(0, 3) + ' ' : ''}${hm(o.z)}</span><span class="n" title="${esc(o.ad)}" style="${o.atla ? 'text-decoration:line-through;' : ''}color:${o.kod === 'IL' && o.ses ? '#e78bff' : o.mj ? 'var(--gold)' : o.ses ? 'var(--ink)' : 'var(--mut)'}">${esc(o.ad)}</span>${o.sb ? `<button class="btn sm" data-sbp="${o.sb}">planla</button>` : ''}<button class="btn sm" data-atla="${esc(o.k)}">${o.atla ? 'geri al' : 'atla'}</button></div>`).join('') || '<div class="bos">—</div>';
-  return Y.map(o => `<div class="trow" style="cursor:default;${o.atla ? 'opacity:.55' : ''}"><div style="width:96px;flex:none" class="mut sm">${zMetin(o.z)}</div><div class="n" style="${o.atla ? 'text-decoration:line-through;' : ''}color:${o.kod === 'IL' && o.ses ? '#e78bff' : o.mj ? 'var(--gold)' : o.ses ? 'var(--ink)' : 'var(--mut)'}">${esc(o.ad)}</div><span class="mut sm">${o.atla ? 'ATLANDI' : o.ses ? (o.mj ? 'MJ' : 'ses') : 'bildirim'}</span>${o.sb ? `<button class="btn sm" data-sbp="${o.sb}">planla</button>` : ''}<button class="btn sm" data-atla="${esc(o.k)}">${o.atla ? 'geri al' : 'atla'}</button></div>`).join('') || '<div class="mut">—</div>';
+  if (kisa) return Y.map(o => `<div class="br" style="${o.atla ? 'opacity:.55' : ''}"><span class="t" style="width:auto;min-width:44px">${gunOf(o.z) - gunOf(new Date()) ? GUN[gi(o.z)].slice(0, 3) + ' ' : ''}${hm(o.z)}</span><span class="n" title="${esc(o.ad)}" style="${o.atla ? 'text-decoration:line-through;' : ''}color:${o.kod === 'IL' && o.ses ? '#e78bff' : o.kod === 'SU' && o.ses ? 'var(--blue)' : o.mj ? 'var(--gold)' : o.ses ? 'var(--ink)' : 'var(--mut)'}">${esc(o.ad)}</span>${o.sb ? `<button class="btn sm" data-sbp="${o.sb}">planla</button>` : ''}<button class="btn sm" data-atla="${esc(o.k)}">${o.atla ? 'geri al' : 'atla'}</button></div>`).join('') || '<div class="bos">—</div>';
+  return Y.map(o => `<div class="trow" style="cursor:default;${o.atla ? 'opacity:.55' : ''}"><div style="width:96px;flex:none" class="mut sm">${zMetin(o.z)}</div><div class="n" style="${o.atla ? 'text-decoration:line-through;' : ''}color:${o.kod === 'IL' && o.ses ? '#e78bff' : o.kod === 'SU' && o.ses ? 'var(--blue)' : o.mj ? 'var(--gold)' : o.ses ? 'var(--ink)' : 'var(--mut)'}">${esc(o.ad)}</div><span class="mut sm">${o.atla ? 'ATLANDI' : o.ses ? (o.mj ? 'MJ' : 'ses') : 'bildirim'}</span>${o.sb ? `<button class="btn sm" data-sbp="${o.sb}">planla</button>` : ''}<button class="btn sm" data-atla="${esc(o.k)}">${o.atla ? 'geri al' : 'atla'}</button></div>`).join('') || '<div class="mut">—</div>';
 }
 
 /* ====== GUN ISARETLEME (sag tik / 📅): Tatil, Hasta, Izin, Dinlenme... ======
@@ -799,6 +808,14 @@ const EV_VARS = [
   { ad: 'Günün odası', g: ['Salon', 'Banyo', 'Yatak odası', 'Çamaşır + camlar', 'Mutfak', 'Telafi + depo kapısı', 'Ara oda'] }];
 const evPlan = d => { const p = jp(B.get('serbest', 'EV|plan')); return Array.isArray(p) && p.length ? p : d && !yeniMi(d) ? EV_ESKI : EV_VARS; };
 const evGorev = d => ((evPlan(d)[0] || {}).g || [])[gi(d)] || '';
+function temizlikDetay(d) {
+  const g = gi(d), r = jp(B.get('serbest', 'R|yp4g' + g));
+  if (r && Array.isArray(r.liste)) {
+    const m = r.liste.map(s => /^19:30\s+(.*)$/.exec(String(s))).filter(Boolean).map(x => x[1].trim()).filter(t => t && !t.includes('{ev}'));
+    if (m.length) return m.join(' · ');
+  }
+  return '';
+}
 function molaMaddeler(liste, ds, id) {
   const on = new Set(String(B.get('serbest', 'M|' + ds + '|' + id) || '').split(',').filter(x => x !== '').map(Number));
   return liste.map((s, i) => {
@@ -859,7 +876,7 @@ function evHafta(bg) {
     return `<tr class="${bu ? 'bugun' : ''}"><th>${GUNK[gi(d)]}</th>${tds}</tr>`;
   }).join('');
   const y = due ? Math.round(100 * yap / due) : null, paz = gi(bg) === 6, eski = !yeniMi(hb);
-  return `<div class="bcl"><div class="mut sm" style="margin-bottom:6px">Kutuya tıkla: yaptım / geri al. ${eski ? 'Günlük işler (yatak, bulaşık-tezgah, çöp) rutinlerde.' : 'Odanın ayrıntılı listesi o günün 3. molasında.'}${y == null ? '' : ` Bu hafta <b style="color:${y >= 80 ? 'var(--g2)' : y >= 50 ? 'var(--gold)' : 'var(--r2)'}">%${y}</b> (${yap}/${due})`}</div>
+  return `<div class="bcl"><div class="mut sm" style="margin-bottom:6px">Kutuya tıkla: yaptım / geri al. ${eski ? 'Günlük işler (yatak, bulaşık-tezgah, çöp) rutinlerde.' : 'Odanın ayrıntılı listesi o günün 4. molasında (19:30).'}${y == null ? '' : ` Bu hafta <b style="color:${y >= 80 ? 'var(--g2)' : y >= 50 ? 'var(--gold)' : 'var(--r2)'}">%${y}</b> (${yap}/${due})`}</div>
     <div style="overflow-x:auto"><table class="evtb"><colgroup><col style="width:38px">${P.map(() => '<col>').join('')}</colgroup><tr><th></th>${P.map(z => `<th>${esc(z.ad)}</th>`).join('')}</tr>${rows}</table></div>${eski ? `
     <div class="sm" style="margin:10px 0 4px;font-weight:700;color:${paz ? 'var(--gold)' : 'var(--mut)'}">👨 Babadan isteyeceklerim${paz ? ' — bugün Pazar!' : ' (Pazar)'}</div>
     <textarea data-babanot style="min-height:56px" placeholder="Aklına geldikçe yaz, Pazar günü unutma…">${esc(B.get('serbest', 'EV|not') || '')}</textarea>` : ''}</div>`;

@@ -547,8 +547,8 @@ function olaylar(gunSay) {
       const [h, m] = e.s.split(':').map(Number), z = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m);
       if (z <= now || olayDisi(d, e)) return;
       const uy = UY.includes(gn + ' ' + e.s) && sesVarT('UYANIS'), mj = uy || (e.k === 'PRE' && sesVarT('PRE')), ses = mj || (e.k !== 'PRE' && sesVarT(e.k));
-      let ad = /^P\d$/.test(e.k) ? e.e + '. Pomodoro başlıyor' : e.k === 'PRE' ? e.e + '. Pomodoro 1 dk sonra (MJ)' : e.k === 'S' ? 'Serbest mola (' + e.e + ' dk)' : (TR[e.k] || e.k);
-      if (uy) ad = 'UYANIŞ: ' + ad + ' (MJ)';
+      let ad = /^P\d$/.test(e.k) ? e.e + '. Pomodoro başlıyor' : e.k === 'PRE' ? e.e + '. Pomodoro 1 dk sonra (10 sn)' : e.k === 'S' ? 'Serbest mola (' + e.e + ' dk)' : (TR[e.k] || e.k);
+      if (uy) ad = 'UYANIŞ: ' + ad + ' (10 sn)';
       if (e.k === 'S') { const sp = SB[dk(d) + '|' + e.s]; if (sp) ad = 'Serbest mola: ' + sp + ' (1 saat)'; }
       if (e.k === 'TM') { const eg = evGorev(d); if (eg) ad = 'Temizlik: ' + eg; }
       const k = anahtarZ(z) + '|' + e.k, at = !!AT[k];
@@ -612,7 +612,7 @@ function cizBugun() {
     if (x.sb) return `<div class="br sbm"><span class="t">${x.saat}</span><span class="n">☕ <span class="mut">Serbest mola</span>${x.ad ? ' — ' + esc(x.ad) : ''}</span><button class="btn sm" data-sbp="${dk(bg)}|${x.saat}">${x.ad ? 'değiştir' : 'planla'}</button><button class="btn sm" data-isekle="${x.saat}" title="Bu saate iş ekle">＋</button></div>`;
     const gec = x.saat && !x.yap && x.saat <= hm(now);
     const ML = x.liste ? molaMaddeler(x.liste, x.ds, x.id) : null, mlYap = ML ? ML.filter(m => m.on).length : 0;
-    return `<div class="br is ${x.yap ? 'bitti' : ''}" data-is="${x.tur}|${x.id}|${x.ds}"><span class="cb ${x.yap ? 'on' : ''}" data-istik="${x.ds}|${x.id}">${x.yap ? '✓' : ''}</span><span class="t" style="${gec ? 'color:var(--r2)' : ''}">${x.saat || '—'}</span><span class="n" title="${esc(ML ? ML.map(m => (m.on ? '✓ ' : '□ ') + m.yazi).join('\n') : x.ad)}">${esc(x.ad)}</span>${ML ? `<button class="btn sm" data-mola="${x.ds}|${x.id}" title="Mola listesi">📝 ${mlYap}/${ML.length}</button>` : ''}${x.tur === 'R' && !ML ? '<span class="mut sm" title="Rutin (her gün tekrar eder)">🔁</span>' : ''}${x.saat && !x.yap && !gec ? '<span class="sm" title="Bu saatte bilgisayarda MJ çalar">🔔</span>' : ''}${x.yap && /^\d\d:\d\d$/.test(x.yap) ? `<span class="mut sm">${x.yap}</span>` : ''}<button class="btn sm" data-ismenu="${x.tur}|${x.id}|${x.ds}">⋯</button></div>`;
+    return `<div class="br is ${x.yap ? 'bitti' : ''}" data-is="${x.tur}|${x.id}|${x.ds}"><span class="cb ${x.yap ? 'on' : ''}" data-istik="${x.ds}|${x.id}">${x.yap ? '✓' : ''}</span><span class="t" style="${gec ? 'color:var(--r2)' : ''}">${x.saat || '—'}</span><span class="n" title="${esc(ML ? ML.map(m => (m.on ? '✓ ' : '□ ') + m.yazi).join('\n') : x.ad)}">${esc(x.ad)}</span>${ML ? `<button class="btn sm" data-mola="${x.ds}|${x.id}" title="Mola listesi">📝 ${mlYap}/${ML.length}</button>` : ''}${x.tur === 'R' && !ML ? '<span class="mut sm" title="Rutin (her gün tekrar eder)">🔁</span>' : ''}${x.saat && !x.yap && !gec ? '<span class="sm" title="Bu saatte bilgisayarda 10 sn müzik çalar">🔔</span>' : ''}${x.yap && /^\d\d:\d\d$/.test(x.yap) ? `<span class="mut sm">${x.yap}</span>` : ''}<button class="btn sm" data-ismenu="${x.tur}|${x.id}|${x.ds}">⋯</button></div>`;
   }).join('');
   const isSay = IS.length, isYap = IS.filter(x => x.yap).length;
   // 3) ilaclar  4) alarmlar
@@ -637,7 +637,7 @@ function ilacBugun() {
 }
 function alarmListe(Y, kisa) {
   if (kisa) return Y.map(o => `<div class="br" style="${o.atla ? 'opacity:.55' : ''}"><span class="t" style="width:auto;min-width:44px">${gunOf(o.z) - gunOf(new Date()) ? GUN[gi(o.z)].slice(0, 3) + ' ' : ''}${hm(o.z)}</span><span class="n" title="${esc(o.ad)}" style="${o.atla ? 'text-decoration:line-through;' : ''}color:${o.kod === 'IL' && o.ses ? '#e78bff' : o.kod === 'SU' && o.ses ? 'var(--blue)' : o.mj ? 'var(--gold)' : o.ses ? 'var(--ink)' : 'var(--mut)'}">${esc(o.ad)}</span>${o.sb ? `<button class="btn sm" data-sbp="${o.sb}">planla</button>` : ''}<button class="btn sm" data-atla="${esc(o.k)}">${o.atla ? 'geri al' : 'atla'}</button></div>`).join('') || '<div class="bos">—</div>';
-  return Y.map(o => `<div class="trow" style="cursor:default;${o.atla ? 'opacity:.55' : ''}"><div style="width:96px;flex:none" class="mut sm">${zMetin(o.z)}</div><div class="n" style="${o.atla ? 'text-decoration:line-through;' : ''}color:${o.kod === 'IL' && o.ses ? '#e78bff' : o.kod === 'SU' && o.ses ? 'var(--blue)' : o.mj ? 'var(--gold)' : o.ses ? 'var(--ink)' : 'var(--mut)'}">${esc(o.ad)}</div><span class="mut sm">${o.atla ? 'ATLANDI' : o.ses ? (o.mj ? 'MJ' : 'ses') : 'bildirim'}</span>${o.sb ? `<button class="btn sm" data-sbp="${o.sb}">planla</button>` : ''}<button class="btn sm" data-atla="${esc(o.k)}">${o.atla ? 'geri al' : 'atla'}</button></div>`).join('') || '<div class="mut">—</div>';
+  return Y.map(o => `<div class="trow" style="cursor:default;${o.atla ? 'opacity:.55' : ''}"><div style="width:96px;flex:none" class="mut sm">${zMetin(o.z)}</div><div class="n" style="${o.atla ? 'text-decoration:line-through;' : ''}color:${o.kod === 'IL' && o.ses ? '#e78bff' : o.kod === 'SU' && o.ses ? 'var(--blue)' : o.mj ? 'var(--gold)' : o.ses ? 'var(--ink)' : 'var(--mut)'}">${esc(o.ad)}</div><span class="mut sm">${o.atla ? 'ATLANDI' : o.ses ? (o.mj ? '10 sn' : 'ses') : 'bildirim'}</span>${o.sb ? `<button class="btn sm" data-sbp="${o.sb}">planla</button>` : ''}<button class="btn sm" data-atla="${esc(o.k)}">${o.atla ? 'geri al' : 'atla'}</button></div>`).join('') || '<div class="mut">—</div>';
 }
 
 /* ====== GUN ISARETLEME (sag tik / 📅): Tatil, Hasta, Izin, Dinlenme... ======
@@ -729,7 +729,7 @@ function isDuzenle(o) {
     mb.innerHTML = `<h2>${o.id ? 'Düzenle' : 'Yapacağım ekle'}</h2>
       <label class="mut sm" style="display:block;margin:10px 0 4px">Ne yapacaksın?</label><input type="text" id="isad" value="${esc(ad)}" placeholder="ör. Duş, Veteriner, Kıyafet hazırla">
       <div class="chips" style="margin:6px 0 0">${oner.map(x => `<button data-isoner="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-      <label class="mut sm" style="display:block;margin:10px 0 4px">Saat (yazarsan o saatte bilgisayarda MJ çalar, "YAPTIM" tuşu çıkar)</label>
+      <label class="mut sm" style="display:block;margin:10px 0 4px">Saat (yazarsan o saatte bilgisayarda 10 sn müzik çalar, "YAPTIM" tuşu çıkar)</label>
       <div class="row"><input type="time" id="issaat" value="${saat}" style="width:130px"><button class="btn sm" data-issaat="">saatsiz</button>${sbSaat.map(s => `<button class="btn sm" data-issaat="${s}" title="Serbest mola">☕ ${s}</button>`).join('')}</div>
       <label class="mut sm" style="display:block;margin:12px 0 4px">Ne zaman?</label>
       <div class="seg" style="display:inline-flex"><button data-istur="G" class="${tur === 'G' ? 'on' : ''}">Bir kez</button><button data-istur="R" class="${tur === 'R' ? 'on' : ''}">🔁 Rutin (tekrar eder)</button></div>
@@ -781,7 +781,7 @@ function isMenu(v, e) {
 function rutinListe() {
   const mb = $('#mbox2'); mb.onclick = null; mb.classList.add('dar');
   const L = rutinler();
-  mb.innerHTML = `<h2>🔁 Günlük rutin</h2><p class="mut sm">Her gün (ya da seçtiğin günlerde) tekrar eder. Saati olanlar o saatte bilgisayarda MJ ile çalar.</p>
+  mb.innerHTML = `<h2>🔁 Günlük rutin</h2><p class="mut sm">Her gün (ya da seçtiğin günlerde) tekrar eder. Saati olanlar o saatte bilgisayarda 10 sn müzikle çalar.</p>
     ${L.map(r => `<div class="br" style="cursor:pointer" data-rut="${r.id}"><span class="t">${r.saat || '—'}</span><span class="n">${esc(r.ad)}</span><span class="mut sm">${r.gun && r.gun.length ? r.gun.map(i => GUNK[i]).join(' ') : 'her gün'}${r.bas ? ' · ' + tarihK(parseD(r.bas)) + "'ten" : ''}${r.son ? ' · ' + tarihK(parseD(r.son)) + "'e kadar" : ''}</span><span class="btn sm">✏</span></div>`).join('') || '<div class="bos">Henüz rutin yok.</div>'}
     <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" id="rutkap">Kapat</button><button class="btn pri" id="rutyeni">＋ Yeni rutin</button></div>`;
   mb.onclick = ev => {

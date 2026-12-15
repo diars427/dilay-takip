@@ -1955,40 +1955,53 @@ function testHataAc(kitapN, testIdx) {
 }
 
 /* ====== HIZLI KITAP -> TEST SECICI (Bugun / Hatalarim / Tekrar'dan) ====== */
+const normTr = s => String(s || '').toLocaleLowerCase('tr').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c');
 function kitaptanHataEkle() {
   if (!DILAY()) return;
   const bx = $('#mbox2'); bx.onclick = null; bx.classList.remove('dar');
-  let ara = '', secKitap = null;
+  let ara = '', tAra = '', secDers = 'Hepsi', secKitap = null;
+  const dersler = ['Hepsi', ...KSUBS, 'Final Dergileri'];
   const cizSec = () => {
-    const q = ara.trim().toLocaleLowerCase('tr');
-    const kitaplar = KB.filter(b => !q || b.name.toLocaleLowerCase('tr').includes(q) || (b.sub || '').toLocaleLowerCase('tr').includes(q));
+    const kh = kitapHatalar();
     if (secKitap) {
-      const b = secKitap, kh = kitapHatalar();
-      const testler = b.rows.map((r, i) => [r, i]).filter(([r]) => !r.b && !r.h);
+      const b = secKitap, tq = normTr(tAra.trim());
+      const tumTestler = b.rows.map((r, i) => [r, i]).filter(([r]) => !r.b && !r.h);
+      const testler = tumTestler.filter(([r]) => !tq || normTr(r.a || r.n).includes(tq));
       bx.innerHTML = `<div class="mh"><button class="btn sm" id="khsgeri">‹ Kitaplar</button><b style="font-size:15px;flex:1">${esc(b.name)}</b><button class="btn" id="khsk">✕</button></div>
-        <div class="mut sm" style="margin:6px 0 8px">Hangi testten yapamadığın soruları gireceksin?</div>
-        ${testler.length ? `<div style="max-height:62vh;overflow:auto">${testler.map(([r, i]) => {
+        <div class="mut sm" style="margin:6px 0 6px">Hangi testten yapamadığın soruları gireceksin? (${tumTestler.length} test)</div>
+        ${tumTestler.length > 10 ? `<input type="text" id="khstara" value="${esc(tAra)}" placeholder="Test ara… (ör. Test 3, Paragraf, Fiilimsi)" style="margin-bottom:8px">` : ''}
+        ${tumTestler.length ? `<div style="max-height:58vh;overflow:auto">${testler.map(([r, i]) => {
           const cnt = (kh.test[b.n + '|' + i] || []).length;
           return `<div class="tkrow" data-khst="${i}"><div style="flex:1">${esc(r.a || r.n)}</div>${cnt ? `<span class="chip r">❌ ${cnt}</span>` : '<span class="mut sm">seç ›</span>'}</div>`;
-        }).join('')}</div>` : `<button class="btn pri" id="khsgenel">Bu kitaba soru ekle</button>`}`;
+        }).join('') || '<div class="mut sm" style="padding:10px">Eşleşen test bulunamadı.</div>'}</div>` : `<button class="btn pri" id="khsgenel">Bu kitaba soru ekle</button>`}`;
       $('#khsk').onclick = () => $('#modal2').classList.remove('on');
-      $('#khsgeri').onclick = () => { secKitap = null; cizSec(); };
+      $('#khsgeri').onclick = () => { secKitap = null; tAra = ''; cizSec(); };
       if ($('#khsgenel')) $('#khsgenel').onclick = () => testHataAc(b.n, -1);
+      const tinp = $('#khstara');
+      if (tinp) { tinp.focus(); tinp.setSelectionRange(tAra.length, tAra.length); tinp.oninput = () => { tAra = tinp.value; cizSec(); }; }
       bx.querySelectorAll('[data-khst]').forEach(el => el.onclick = () => testHataAc(b.n, +el.dataset.khst));
       return;
     }
-    const kh = kitapHatalar();
-    bx.innerHTML = `<div class="mh"><b style="font-size:16px">📖 Kitaptan hata ekle</b><span class="sp"></span><button class="btn" id="khsk">✕</button></div>
-      <div class="mut sm" style="margin:4px 0 6px">Önce kitabı seç, sonra testine dokunup yanlış soru numaralarını gir.</div>
-      <input type="text" id="khsara" value="${esc(ara)}" placeholder="Kitap ara… (ör. Orijinal, 3D, Özcan Aykın)">
-      <div style="max-height:60vh;overflow:auto;margin-top:8px">${kitaplar.slice(0, 80).map(b => {
+    const q = normTr(ara.trim());
+    const dersUygun = b => secDers === 'Hepsi' ? true : secDers === 'Final Dergileri' ? !!b.fin : (b.sub === secDers && !b.fin);
+    const kitaplar = KB.filter(b => dersUygun(b) && (!q || normTr(b.name).includes(q) || normTr(b.sub).includes(q)));
+    bx.innerHTML = `<div class="mh"><b style="font-size:16px">📖 Kitaptan hata ekle</b><span class="mut sm">(${kitaplar.length} kitap)</span><span class="sp"></span><button class="btn" id="khsk">✕</button></div>
+      <div class="chips" style="margin:6px 0">${dersler.map(d => {
+        const c = KB.filter(b => d === 'Hepsi' ? true : d === 'Final Dergileri' ? !!b.fin : (b.sub === d && !b.fin)).length;
+        return `<button class="${secDers === d ? 'on' : ''}" data-khsd="${esc(d)}">${esc(KSUBL[d] || d)} (${c})</button>`;
+      }).join('')}</div>
+      <input type="text" id="khsara" value="${esc(ara)}" placeholder="Kitap ara… (ör. Türkçe, Paragraf, 3D, Orijinal, Bilgi Sarmal)">
+      <div style="max-height:54vh;overflow:auto;margin-top:8px">${kitaplar.map(b => {
         const cnt = (kh.kitap[b.n] || []).length;
-        return `<div class="tkrow" data-khsk="${b.n}"><span class="chip">${esc(b.sub || '')}</span><div style="flex:1"><b>${esc(b.name)}</b></div>${cnt ? `<span class="chip r">❌ ${cnt}</span>` : '<span class="mut sm">›</span>'}</div>`;
-      }).join('') || '<div class="mut sm" style="padding:10px">Eşleşen kitap bulunamadı.</div>'}</div>`;
+        return `<div class="tkrow" data-khsk="${b.n}"><span class="chip">${esc(b.fin ? 'Final · ' + (b.sub || '') : (b.sub || ''))}</span><div style="flex:1"><b>${esc(b.name)}</b></div>${cnt ? `<span class="chip r">❌ ${cnt}</span>` : '<span class="mut sm">›</span>'}</div>`;
+      }).join('') || '<div class="mut sm" style="padding:10px">Eşleşen kitap bulunamadı.</div>'}</div>
+      <div class="row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span class="mut sm">Aradığın kitap listede yoksa:</span><button class="btn sm" id="khsserbest">＋ Serbest hata ekle</button></div>`;
     $('#khsk').onclick = () => $('#modal2').classList.remove('on');
-    const inp = $('#khsara'); inp.focus(); inp.setSelectionRange(ara.length, ara.length);
+    $('#khsserbest').onclick = () => hataDuzenle(null);
+    bx.querySelectorAll('[data-khsd]').forEach(btn => btn.onclick = () => { secDers = btn.dataset.khsd; cizSec(); });
+    const inp = $('#khsara'); if (ara) { inp.focus(); inp.setSelectionRange(ara.length, ara.length); }
     inp.oninput = () => { ara = inp.value; cizSec(); };
-    bx.querySelectorAll('[data-khsk]').forEach(el => el.onclick = () => { secKitap = kitapBul(+el.dataset.khsk); cizSec(); });
+    bx.querySelectorAll('[data-khsk]').forEach(el => el.onclick = () => { secKitap = kitapBul(+el.dataset.khsk); tAra = ''; cizSec(); });
   };
   $('#modal2').classList.add('on');
   cizSec();
@@ -2175,7 +2188,10 @@ function hataDuzenle(id, opt) {
   const tr = k ? trOku(k) : null, te = trEtiket(tr);
   bx.innerHTML = `<div class="mh"><b style="font-size:16px">${id ? (ro ? 'Soru' : 'Hatayı düzenle') : 'Hata ekle'}</b>${tr && trKronik(tr) ? `<span class="chip kr">🔥 Kronik (${tr.y}✗)</span>` : ''}${te.txt ? `<span class="chip ${te.cls}">${te.txt}</span>` : ''}<span class="sp"></span><button class="btn" id="hxk">✕</button></div>
     ${ro ? (x.kitapAd ? `<div class="mut sm" style="margin:6px 0">📖 <b>${esc(x.kitapAd)}</b>${x.testAd ? ' · ' + esc(x.testAd) : ''}${x.soruNo ? ' · ' + esc(x.soruNo) + '. soru' : ''}</div>` : '') : `<div class="mut sm" style="margin:8px 0 4px">Kitap ve test seç <span style="opacity:.7">(isteğe bağlı)</span></div>
-      <div class="row" style="gap:6px"><select id="hxkitap" style="flex:2;min-width:180px"><option value="">— Kitap seç (isteğe bağlı) —</option>${KB.map(b => `<option value="${b.n}" ${x.kitapN === b.n ? 'selected' : ''}>${esc(b.sub ? '[' + b.sub + '] ' : '')}${esc(b.name)}</option>`).join('')}</select>
+      <div class="row" style="gap:6px"><select id="hxkitap" style="flex:2;min-width:180px"><option value="">— Kitap seç (isteğe bağlı) —</option>${[...KSUBS, 'Final Dergileri'].map(d => {
+        const bs = KB.filter(b => d === 'Final Dergileri' ? !!b.fin : (b.sub === d && !b.fin));
+        return bs.length ? `<optgroup label="${esc(KSUBL[d] || d)}">${bs.map(b => `<option value="${b.n}" ${x.kitapN === b.n ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</optgroup>` : '';
+      }).join('')}</select>
       <select id="hxtest" style="flex:2;min-width:160px">${testOpts(x.kitapN)}</select>
       <input type="text" id="hxno" value="${esc(x.soruNo || '')}" placeholder="Soru no" style="width:92px;flex:none"></div>
       <div class="mut sm" style="margin:8px 0 4px">Kaynak notu <span style="opacity:.7">(kitap seçersen otomatik dolar)</span></div><input type="text" id="hxs" value="${esc(x.kaynak || '')}" placeholder="ör. Limit TYT 2 · 12. soru">`}

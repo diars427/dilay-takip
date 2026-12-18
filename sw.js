@@ -1,9 +1,9 @@
 // YKS Dilay Takip - uygulama dosyalarini telefona kaydeder (internetsiz de acilsin)
-const SURUM = 'dilay-takip-v63';
+const SURUM = 'dilay-takip-v66';
 // aksam bildirimi
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch (x) { d = { metin: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.baslik || 'YKS Dilay Takip', { body: d.metin || '', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './index.html#plan' } }));
+  e.waitUntil(self.registration.showNotification(d.baslik || 'YKS Dilay Takip', { body: d.metin || '', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './index.html#tekrar' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

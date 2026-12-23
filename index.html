@@ -138,27 +138,52 @@ table.tb{border-collapse:collapse;width:100%}table.tb td,table.tb th{padding:7px
 .ro .yalniz{display:none}
 .dcov .dsil{position:absolute;bottom:6px;right:6px;border:0;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;padding:4px 7px;cursor:pointer;font-size:13px}
 .pq{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0;background:var(--p);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;cursor:pointer}
-.pq-sol{padding:12px}.pq-bos{border-left:2px dashed var(--line);padding:10px;color:var(--mut);font-size:12px;min-height:160px}
+.pq-sol{padding:12px}.pq-bos{border-left:2px dashed var(--line);padding:10px;color:var(--mut);font-size:12px;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+.baski-siklar{display:flex;gap:7px;justify-content:center;padding-top:6px;border-top:1px dotted rgba(150,150,150,.45)}
+.baski-siklar i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.3px solid #777;color:#444;font:700 11px/19.5px system-ui,sans-serif;text-align:center;display:inline-block}
+.sadece-baski{display:none}
+body.baski-hazir .sadece-baski{display:block;position:fixed;left:-99999px;top:0;width:194mm}
 .baski-baslik{display:none}.cevapanahtar{display:none}.pqno{color:var(--mut);margin-right:2px}
 .cevapanahtar h3{margin:0 0 8px;font-size:15px}.cevapanahtar ol{columns:2;column-gap:10mm;margin:0;padding-left:24px;font-size:12.5px}.cevapanahtar li{break-inside:avoid;padding:2px 0;border-bottom:1px dotted #bbb}.cevapanahtar li b{display:inline-block;min-width:16px}
 @media (max-width:640px){.pq{grid-template-columns:1fr}.pq-bos{display:none}}
 @media print{
+  @page{size:A4 portrait;margin:7mm 8mm}
   .notk{break-inside:avoid;border:1px solid #bbb;background:#fff}.notk img{max-height:none}
   header.ust,#toast,.noprint,.chips,#kpanel,.modal,#ctx,#yksbar{display:none!important}
-  body{background:#fff!important;color:#000!important;padding:0}main{padding:0}
-  .baski-baslik{display:block;font-weight:800;font-size:15px;margin:0 0 10px}
+  body{background:#fff!important;color:#000!important;padding:0}main{padding:0;max-width:none}
+  .sadece-baski{display:block!important;position:static!important;width:auto!important}
+  .baski-baslik{display:block;font-weight:800;font-size:14px;margin:0 0 6px}
   .cevapanahtar{display:block;break-before:page;page-break-before:always}
   .pq.basma{display:none!important}
   .pq{grid-template-columns:58% 42%!important;border:1px solid #999;background:#fff;break-inside:avoid;page-break-inside:avoid;border-radius:6px}
-  .pq-bos{display:block!important;border-left:1px dashed #888;min-height:260px;color:#888}
+  .pq-bos{display:flex!important;flex-direction:column;justify-content:space-between;border-left:1px dashed #888;min-height:240px;color:#666}
   .pq .chip{border:1px solid #999;background:#fff!important;color:#000!important}
   .soru{border:0;padding:0}
+  .baski-sayfa{break-after:page;page-break-after:always}
+  .baski-sayfa:last-child{break-after:auto;page-break-after:auto}
+  .baski-sayfa .pq{height:134mm;margin-bottom:3.5mm;overflow:hidden}
+  .baski-sayfa.ilk .pq{height:128mm}
+  .baski-sayfa .pq:last-child{margin-bottom:0}
+  .baski-sayfa .pq-sol{padding:7px 9px;display:flex;flex-direction:column;overflow:hidden}
+  .baski-sayfa .soru{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+  .baski-sayfa .soru img{max-height:112mm;max-width:100%;width:auto;height:auto;object-fit:contain;margin:0}
+  .baski-sayfa.ilk .soru img{max-height:106mm}
+  .baski-sayfa .pq-bos{min-height:0;height:100%}
 }.pdfkap{width:194mm;background:#fff;color:#000;font:13px/1.45 system-ui,"Segoe UI",sans-serif;padding:0}
-.pdfkap .baski-baslik{display:block!important;font-weight:800;font-size:15px;margin:0 0 8px}
+.pdfkap .sadece-baski{display:block!important;position:static!important;width:auto!important}
+.pdfkap .baski-baslik{display:block!important;font-weight:800;font-size:14px;margin:0 0 6px}
 .pdfkap .cevapanahtar{display:block!important;padding-top:2px}
 .pdfkap .cevapanahtar h3{margin:0 0 8px;break-after:avoid;page-break-after:avoid}
 .pdfkap .pq{display:grid!important;grid-template-columns:58% 42%;border:1px solid #999;border-radius:6px;background:#fff;margin-bottom:8px;break-inside:avoid;page-break-inside:avoid}
-.pdfkap .pq-sol{padding:8px}.pdfkap .pq-bos{display:block!important;border-left:1px dashed #888;min-height:220px;color:#888;padding:8px}
+.pdfkap .pq-sol{padding:8px}.pdfkap .pq-bos{display:flex!important;flex-direction:column;justify-content:space-between;border-left:1px dashed #888;min-height:220px;color:#666;padding:8px}
+.pdfkap .baski-sayfa .pq{height:132mm;margin-bottom:3.5mm;overflow:hidden}
+.pdfkap .baski-sayfa.ilk .pq{height:125mm}
+.pdfkap .baski-sayfa .pq:last-child{margin-bottom:0}
+.pdfkap .baski-sayfa .pq-sol{padding:7px 9px;display:flex;flex-direction:column;overflow:hidden}
+.pdfkap .baski-sayfa .soru{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+.pdfkap .baski-sayfa .soru img{max-height:110mm;max-width:100%;width:auto;height:auto;object-fit:contain;margin:0}
+.pdfkap .baski-sayfa.ilk .soru img{max-height:103mm}
+.pdfkap .baski-sayfa .pq-bos{min-height:0;height:100%}
 .pdfkap .notk{background:#fff;border:1px solid #bbb;border-radius:6px;padding:10px;margin-bottom:8px;break-inside:avoid;color:#000}
 .pdfkap .chip{border:1px solid #999;background:#fff!important;color:#000!important}.pdfkap .mut{color:#555!important}
 .pdfkap .pdfsayfa{width:194mm;box-sizing:border-box;overflow:hidden}
@@ -223,6 +248,28 @@ main.oniz::before{content:'👁 Önizleme: paylaştığın kişiler uygulamayı 
 .tkg .gd{background:var(--g2)}.tkg .gz{background:var(--gold)}.tkg .gy{background:var(--r2)}
 .thitem{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--p2);margin-bottom:6px;flex-wrap:wrap}
 .thitem .n{flex:1;min-width:140px}
+/* gunluk test + optik A-B-C-D-E isaretleme */
+.optik-row{border:1px solid var(--line);background:var(--p2);border-radius:11px;padding:9px 11px;margin-bottom:7px;transition:border-color .18s,background .18s}
+.optik-row.dogru{border-color:rgba(46,160,90,.6);background:rgba(46,160,90,.09)}
+.optik-row.yanlis{border-color:rgba(224,85,85,.65);background:rgba(224,85,85,.09)}
+.optik-row.secili{border-color:rgba(79,140,255,.55)}
+.optik-ust{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.optik-no{width:30px;height:30px;border-radius:8px;background:var(--p3);color:var(--ink);font:800 13.5px/30px system-ui,sans-serif;text-align:center;flex:none}
+.optik-row.dogru .optik-no{background:var(--g);color:#fff}
+.optik-row.yanlis .optik-no{background:var(--r);color:#fff}
+.optik-bilgi{flex:1;min-width:190px}
+.siklar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sik{width:35px;height:35px;border-radius:50%;border:1.8px solid #454e68;background:var(--p);color:var(--ink);font:800 13.5px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:transform .1s,background .15s,border-color .15s}
+.sik:hover:not(:disabled){border-color:var(--acc);transform:scale(1.05)}
+.sik:disabled{cursor:default;opacity:.88}
+.sik.bos{width:auto;border-radius:99px;padding:0 11px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.sik.sec{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 0 0 2px rgba(79,140,255,.28)}
+.sik.dogru{background:var(--g)!important;border-color:var(--g)!important;color:#fff!important;opacity:1!important}
+.sik.yanlis{background:var(--r)!important;border-color:var(--r)!important;color:#fff!important;opacity:1!important;text-decoration:line-through}
+.sik-buyuk .sik{width:46px;height:46px;font-size:16px}
+.sik-buyuk .sik.bos{width:auto;height:46px;padding:0 16px;font-size:13px}
+.cevap-kutu{margin-top:8px;padding:8px 11px;border-radius:9px;background:rgba(224,85,85,.14);border:1px solid rgba(224,85,85,.45);font-size:13px}
+.cevap-kutu.ok{background:rgba(46,160,90,.14);border-color:rgba(46,160,90,.45)}
 </style></head>
 <body>
 <header class="ust"><div class="r1"><span class="dot" id="sdot" title="Senkron"></span><h1>YKS Dilay Takip</h1><span class="chip" id="rolc"></span><span class="sp"></span><span class="cd" id="ucd"></span><button class="btn sm" id="menu" style="background:transparent;color:#fff;border-color:#3a4260">⋯</button></div>
@@ -623,9 +670,9 @@ function cizBugun() {
       <div style="flex:1;min-width:200px"><b>🔁 Günlük Hata Tekrarı (${TRZ.bugunYap} / ${TRZ.limit})</b>
         <div class="sm" style="margin-top:2px">Bugün için <b style="color:var(--r2)">${TRZ.bugun.length} soru</b> kaldı — limitine ulaşınca bugünlük tamam!</div>
       </div>
-      <button class="btn pri sm" data-a="tkbasla" data-v="bugun">▶ Tekrara Başla (${TRZ.bugun.length})</button>
+      <button class="btn pri sm" data-a="tkgit">📝 Bugünkü Test (${TRZ.bugun.length})</button>
+      <button class="btn sm" data-a="tkyazdir">🖨 Yazdır</button>
       <button class="btn sm" data-a="kitaphataekle">📖 Kitaptan hata ekle</button>
-      <button class="btn sm" data-a="tkgit">Takip »</button>
     </div>`;
   }
   // 1) pomodorolar
@@ -845,7 +892,7 @@ const evGorev = d => ((evPlan(d)[0] || {}).g || [])[gi(d)] || '';
 function temizlikDetay(d) {
   const g = gi(d), r = jp(B.get('serbest', 'R|yp4g' + g));
   if (r && Array.isArray(r.liste)) {
-    const s0 = r.saat || '09:00';
+    const s0 = r.saat || '15:00';
     const re = new RegExp('^' + s0.replace(':', '\\:') + '\\s+(.*)$');
     const m = r.liste.map(s => re.exec(String(s))).filter(Boolean).map(x => x[1].trim()).filter(t => t && !t.includes('{ev}'));
     if (m.length) return m.join(' · ');
@@ -952,8 +999,8 @@ function kavanozEkle(n) {
   B.yaz([{ s: 'serbest', k, v: v ? String(v) : null }]); ciz();
   if (n > 0) toast('🪙 Kavanoza bir altın! Bugün ' + v + '.');
 }
-// su: serbest[SU|tarih] = icilen bardak (250 ml). Hedef 4 bardak = 1 L. Alarm 04:00 · 08:15 · 13:00 · 17:15'te hatirlatir
-const SU_HEDEF = 4, SU_SAAT = ['04:00', '08:15', '13:00', '17:15'];
+// su: serbest[SU|tarih] = icilen bardak (250 ml). Hedef 4 bardak = 1 L. Alarm 07:00 · 11:15 · 16:00 · 20:15'te hatirlatir
+const SU_HEDEF = 4, SU_SAAT = ['07:00', '11:15', '16:00', '20:15'];
 function suKutu(bg) {
   const S = B.hepsi('serbest'), bu = +S['SU|' + dk(bg)] || 0, hb = haftaBas(bg);
   const gun = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = addD(hb, i), n = +S['SU|' + dk(d)] || 0; return `<span title="${GUN[i]}: ${n * 250} ml" style="flex:1;text-align:center;font-size:11px;color:${d > bg ? 'var(--mut)' : n >= SU_HEDEF ? 'var(--g2)' : n ? 'var(--gold)' : 'var(--r2)'}">${GUNK[i]}<br><b>${d > bg ? '·' : n}</b></span>`; }).join('');
@@ -1230,6 +1277,16 @@ app.addEventListener('click', async e => {
   const oc = e.target.closest('[data-oc]'); if (oc && DILAY()) { const od = Object.assign({}, B.get('odev', acikOdev)); od.cozum = Object.assign({}, od.cozum || {}); od.cozum[oc.dataset.ok] = od.cozum[oc.dataset.ok] === oc.dataset.oc ? undefined : oc.dataset.oc; if (!od.cozum[oc.dataset.ok]) delete od.cozum[oc.dataset.ok]; B.yaz([{ s: 'odev', k: acikOdev, v: od }]); const sy = scrollY; ciz(); scrollTo(0, sy); return; }
   if (e.target.closest('[data-nohq]')) return;
   const hk = e.target.closest('[data-hk]'); if (hk) { hataAc(hk.dataset.hk); return; }
+  const tksik = e.target.closest('[data-tkk][data-sik]');
+  if (tksik && DILAY()) { e.stopPropagation(); gunlukSikSec(tksik.dataset.tkk, tksik.dataset.sik); return; }
+  const tkgor = e.target.closest('[data-tkgor]');
+  if (tkgor) { e.stopPropagation(); const k = tkgor.dataset.tkgor; if (tkAcikSorular.has(k)) tkAcikSorular.delete(k); else tkAcikSorular.add(k); const sy = scrollY; ciz(); scrollTo(0, sy); return; }
+  const tkgeri = e.target.closest('[data-tkgeri]');
+  if (tkgeri && DILAY()) { e.stopPropagation(); gunlukSoruGeriAl(tkgeri.dataset.tkgeri); return; }
+  const tktam = e.target.closest('[data-tktam]');
+  if (tktam && DILAY()) { e.stopPropagation(); gunlukTamOgrendim(tktam.dataset.tktam); return; }
+  const tkbel = e.target.closest('[data-tkbel][data-sonuc]');
+  if (tkbel && DILAY()) { e.stopPropagation(); gunlukBelirsizKaydet(tkbel.dataset.tkbel, tkbel.dataset.sonuc); return; }
   const tkt = e.target.closest('[data-tktek]'); if (tkt && DILAY()) { e.stopPropagation(); tekrarBaslat([tkt.dataset.tktek], 'Tek Soru Tekrarı'); return; }
   const tks = e.target.closest('[data-tksor]'); if (tks) { hataAc(tks.dataset.tksor); return; }
   const op = e.target.closest('[data-odplan]'); if (op) { e.stopPropagation(); odevPlana(op.dataset.odplan); return; }
@@ -1273,18 +1330,61 @@ app.addEventListener('click', e => {
     case 'tkgit': location.hash = '#tekrar'; ciz(); break;
     case 'tkkay': tkKaynak = t.dataset.v; ciz(); break;
     case 'tklimit': {
-      const nl = Math.max(5, Math.min(100, +t.dataset.v || 15));
-      B.yaz([{ s: 'tekrar', k: 'AYAR|limit', v: nl }]).then(() => { toast(`Günlük tekrar limiti ${nl} soru olarak kaydedildi.`); ciz(); });
+      const nl = Math.max(5, Math.min(100, +t.dataset.v || 20));
+      B.yaz([{ s: 'tekrar', k: 'AYAR|limit', v: nl }]).then(async () => {
+        await gunlukLimitGuncelle(nl);
+        toast(`Günlük test limiti ${nl} soru olarak kaydedildi.`);
+        ciz();
+      });
+      break;
+    }
+    case 'tkmod': {
+      tkOptikAninda = t.dataset.v === 'aninda';
+      try { localStorage.setItem('dt_optik_aninda', tkOptikAninda ? '1' : '0'); } catch (e) {}
+      ciz();
+      toast(tkOptikAninda ? '⚡ Anında Kontrol: şıkka basınca hemen doğru/yanlış gösterir.' : '📋 Optik Modu: önce şıkları işaretle, sonra "Kontrol Et"e bas.');
+      break;
+    }
+    case 'tkkontrol': {
+      gunlukKontrolEt(t.dataset.v === 'hepsi');
+      break;
+    }
+    case 'tkhepsigor': {
+      const gl = gunlukTestBilgi().liste;
+      if (tkAcikSorular.size >= gl.length) tkAcikSorular.clear();
+      else gl.forEach(x => tkAcikSorular.add(x.k));
+      ciz();
+      break;
+    }
+    case 'tkyenile': {
+      gunlukTestYenile(t.dataset.v === 'filtre');
+      break;
+    }
+    case 'tkekstra5': {
+      gunlukEkstraEkle(5);
+      break;
+    }
+    case 'tkyazdir': {
+      gunlukYazdir();
+      break;
+    }
+    case 'tkpdf': {
+      if (tab !== 'tekrar') { location.hash = '#tekrar'; ciz(); }
+      setTimeout(() => pdfIndir(), 60);
       break;
     }
     case 'tkbasla': {
       const m = t.dataset.v, oz = tekrarOzet();
       const f = arr => (m === 'bugun' || m === 'kronikbugun') ? arr : arr.filter(x =>
         (tkKaynak === 'tumu' || (tkKaynak === 'kitap' ? x.kitapN != null : x.kitapN == null)) &&
-        (!tkKitap || String(x.kitapN) === tkKitap) && (!tkGrup || x.grup === tkGrup));
-      if (m === 'vade' || m === 'bugun') {
-        if (oz.hedefKalan <= 0) { toast(`Bugünkü ${oz.limit} soruluk hedefin tamam! İstersen "+5 soru daha" ile devam edebilirsin.`); break; }
-        tekrarBaslat(f(oz.vade).slice(0, oz.hedefKalan), `Günlük Tekrar (${oz.limit} soru hedefi)`);
+        (!tkKitap || String(x.kitapN) === tkKitap) && (!tkGrup || x.grup === tkGrup) && (!tkKonu || (tkKonu === '__bos__' ? !x.konu : x.konu === tkKonu)));
+      if (m === 'gunluk') {
+        const gb = gunlukTestBilgi(oz), kalan = gb.liste.filter(x => !gb.g.sonuc[x.k]);
+        tekrarBaslat(kalan.length ? kalan : gb.liste, `Günlük ${gb.liste.length} Soruluk Test`);
+      } else if (m === 'vade' || m === 'bugun') {
+        const gb = gunlukTestBilgi(oz), kalan = gb.liste.filter(x => !gb.g.sonuc[x.k]);
+        if (!kalan.length && oz.hedefKalan <= 0) { toast(`Bugünkü ${oz.limit} soruluk hedefin tamam! İstersen "+5 soru ekle" ile devam edebilirsin.`); break; }
+        tekrarBaslat(kalan.length ? kalan : f(oz.vade).slice(0, oz.hedefKalan), `Günlük Tekrar (${oz.limit} soru)`);
       } else if (m === 'ekstra5') tekrarBaslat(f(oz.vade).slice(0, 5), 'Ekstra +5 Soru');
       else if (m === 'kronik' || m === 'kronikbugun') tekrarBaslat(f(oz.kronik).slice(0, oz.limit), '🔥 Sürekli Yanlışlar');
       else tekrarBaslat([...f(oz.vade), ...f(oz.bekle)].slice(0, oz.limit), 'Hata Tekrarı');
@@ -1319,7 +1419,7 @@ app.addEventListener('change', e => {
   if (e.target.id === 'toplupdf' && e.target.files.length) topluPdf([...e.target.files]);
   if (e.target.dataset.nf) { if (e.target.dataset.nf === 'ders') { nDers = e.target.value; nKonu = ''; } else nKonu = e.target.value; ciz(); return; }
   if (e.target.dataset.hf) { if (e.target.dataset.hf === 'grup') { hGrup = e.target.value; hKonu = ''; } else if (e.target.dataset.hf === 'test') { hTest = e.target.value; } else hKonu = e.target.value; ciz(); return; }
-  if (e.target.dataset.tkf) { if (e.target.dataset.tkf === 'kitap') tkKitap = e.target.value; else tkGrup = e.target.value; ciz(); return; }
+  if (e.target.dataset.tkf) { if (e.target.dataset.tkf === 'kitap') tkKitap = e.target.value; else if (e.target.dataset.tkf === 'grup') { tkGrup = e.target.value; tkKonu = ''; } else tkKonu = e.target.value; ciz(); return; }
   if (e.target.dataset.odsec) { if (e.target.checked) odevSec.add(e.target.dataset.odsec); else odevSec.delete(e.target.dataset.odsec); const y = scrollY; ciz(); scrollTo(0, y); }
 });
 app.addEventListener('input', e => {
@@ -1726,6 +1826,7 @@ function trSonrakiHesap(tr0, sonuc) {
   let kutu = tr.kutu || 0, d = tr.d || 0, y = tr.y || 0, seri = tr.seri || 0, gun = 1;
   if (sonuc === 'y') { y++; seri = 0; kutu = 0; gun = 1; }
   else if (sonuc === 'z') { kutu = Math.max(0, kutu - 1); seri = 0; gun = y >= 2 ? 1 : 2; }
+  else if (sonuc === 'm') { d++; seri = Math.max(3, seri + 1); kutu = 5; gun = 180; }
   else { d++; seri++; kutu = Math.min(5, kutu + 1); const kr = y >= 2 && seri < 3; gun = (kr ? TR_KRN : TR_STD)[kutu]; }
   const sonraki = dk(addD(gunOf(new Date()), gun));
   const gecmis = [...(tr.gecmis || []).slice(-14), { t: bg, s: sonuc }];
@@ -1733,7 +1834,7 @@ function trSonrakiHesap(tr0, sonuc) {
 }
 function trGecmisHtml(tr) {
   if (!tr || !(tr.gecmis || []).length) return '';
-  const map = { d: ['gd', 'Doğru'], z: ['gz', 'Zorlandı'], y: ['gy', 'Yanlış'] };
+  const map = { d: ['gd', 'Doğru'], m: ['gd', 'Artık biliyorum'], z: ['gz', 'Zorlandı'], y: ['gy', 'Yanlış'] };
   return `<span class="tkg" title="Son tekrarlar">${tr.gecmis.slice(-8).map(g => `<i class="${(map[g.s] || map.y)[0]}" title="${g.t}: ${(map[g.s] || map.y)[1]}"></i>`).join('')}</span>`;
 }
 function kitapHatalar() {
@@ -1783,14 +1884,17 @@ function hataTumu(L) {
 }
 function trGunLimit() {
   const v = +B.get('tekrar', 'AYAR|limit');
-  return (v >= 5 && v <= 100) ? Math.round(v) : 15;
+  return (v >= 5 && v <= 100) ? Math.round(v) : 20;
 }
 function trBugunYapilan(bgStr) {
   const bg = bgStr || dk(gunOf(new Date()));
-  return Object.entries(B.hepsi('tekrar')).filter(([k, v]) => !k.startsWith('AYAR|') && v && v.son === bg).length;
+  return Object.entries(B.hepsi('tekrar')).filter(([k, v]) => !k.startsWith('AYAR|') && !k.startsWith('GUN|') && v && v.son === bg).length;
 }
+let tkOptikAninda = (() => { try { return localStorage.getItem('dt_optik_aninda') === '1'; } catch (e) { return false; } })();
+let tkAcikSorular = new Set();
 function tekrarOzet(L) {
   const H0 = hataTumu(L || denemeler()).filter(x => x.v !== 'b' || x.s.img || x.s.cimg || x.kitapN != null);
+  const tumMap = {}; H0.forEach(x => tumMap[x.k] = x);
   const bgStr = dk(gunOf(new Date()));
   const vade = [], kronik = [], bekle = [], ogren = [], plansiz = [];
   H0.forEach(x => {
@@ -1803,16 +1907,32 @@ function tekrarOzet(L) {
     else if (vd === 'bekle') bekle.push(x);
     else plansiz.push(x);
   });
-  const oncelik = (a, b) => (trKronik(b.tr) - trKronik(a.tr)) || (((b.tr && b.tr.y) || 0) - ((a.tr && a.tr.y) || 0)) || String((a.tr && a.tr.sonraki) || '9999').localeCompare(String((b.tr && b.tr.sonraki) || '9999'));
+  const gorselMi = x => (x.s && (x.s.img || x.s.f)) ? 1 : 0;
+  const denemeMi = x => x.kitapN == null ? 1 : 0;
+  const oncelik = (a, b) => (gorselMi(b) - gorselMi(a)) || (trKronik(b.tr) - trKronik(a.tr)) || (denemeMi(b) - denemeMi(a)) || (((b.tr && b.tr.y) || 0) - ((a.tr && a.tr.y) || 0)) || String((a.tr && a.tr.sonraki) || '9999').localeCompare(String((b.tr && b.tr.sonraki) || '9999'));
   vade.sort(oncelik);
   kronik.sort(oncelik);
   bekle.sort((a, b) => String(a.tr.sonraki).localeCompare(String(b.tr.sonraki)));
-  const limit = trGunLimit(), bugunYap = trBugunYapilan(bgStr), hedefKalan = Math.max(0, limit - bugunYap);
+  const limit = trGunLimit();
+  const gKayit = B.get('tekrar', 'GUN|' + bgStr);
+  let gSorular = gKayit && Array.isArray(gKayit.sorular) ? gKayit.sorular.filter(k => tumMap[k]) : null;
+  const gSonuc = (gKayit && gKayit.sonuc) || {};
+  if (gSorular && gSorular.length) {
+    const kalan = gSorular.filter(k => !gSonuc[k]).map(k => tumMap[k]);
+    const cozSay = gSorular.filter(k => !!gSonuc[k]).length;
+    const bugunYap = Math.max(cozSay, trBugunYapilan(bgStr));
+    const hedefKalan = kalan.length;
+    const gSet = new Set(gSorular);
+    const fazlaVade = vade.filter(x => !gSet.has(x.k));
+    const hedefTamam = kalan.length === 0 && gSorular.length > 0;
+    return { tumu: H0, tumMap, vade, bugun: kalan, fazlaVade, kronik, bekle, ogren, plansiz, limit, bugunYap, hedefKalan, hedefTamam };
+  }
+  const bugunYap = trBugunYapilan(bgStr), hedefKalan = Math.max(0, limit - bugunYap);
   const bugun = vade.slice(0, hedefKalan), fazlaVade = vade.slice(hedefKalan), hedefTamam = bugunYap >= limit;
-  return { tumu: H0, vade, bugun, fazlaVade, kronik, bekle, ogren, plansiz, limit, bugunYap, hedefKalan, hedefTamam };
+  return { tumu: H0, tumMap, vade, bugun, fazlaVade, kronik, bekle, ogren, plansiz, limit, bugunYap, hedefKalan, hedefTamam };
 }
 let hTur = 'Hepsi', hGrup = '', hKonu = '', hKay = '', hTest = '';
-let tkKaynak = 'tumu', tkKitap = '', tkGrup = '';
+let tkKaynak = 'tumu', tkKitap = '', tkGrup = '', tkKonu = '';
 // hata sekmeleri: kitaplar ayri, her deneme ayri; diger elle eklenenler ders ders
 const FAY = ['Eylül', 'Ekim', 'Kasım', 'Aralık', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran'];
 function hKayOf(x) {
@@ -1852,10 +1972,19 @@ function cizHatalarim(L) {
     }
   } else hTest = '';
   const tH = H.filter(x => (hTur === 'Hepsi' || x.v === hTur) && (!hTest || (x.testAd || 'Genel') === hTest));
-  const F = tH.filter(x => (!hGrup || x.grup === hGrup) && (!hKonu || x.konu === hKonu));
+  const F = tH.filter(x => (!hGrup || x.grup === hGrup) && (!hKonu || (hKonu === '__bos__' ? !x.konu : x.konu === hKonu)));
+  // Konu secici her zaman gorunsun: secili ders (veya ders sekmesi) varsa onun konulari, yoksa gorunen hatalardaki tum konular
+  const gTek = [...new Set(tH.map(x => x.grup).filter(Boolean))];
+  const etkGrup = hGrup || (hKay.startsWith('g|') ? hKay.slice(2) : (gTek.length === 1 ? gTek[0] : ''));
+  const tHG = etkGrup ? tH.filter(x => x.grup === etkGrup) : tH;
+  const kSay = {}; let kBos = 0;
+  tHG.forEach(x => { if (x.konu) kSay[x.konu] = (kSay[x.konu] || 0) + 1; else kBos++; });
+  const kList = etkGrup
+    ? [...new Set([...konuItems(etkGrup), ...Object.keys(kSay)])]
+    : Object.keys(kSay).sort((a, b) => a.localeCompare(b, 'tr'));
   let h = `<div class="noprint">${SK.h}<div class="chips" style="margin:4px 0 8px">${[['Hepsi', 'Hepsi'], ['y', 'Yanlış'], ['k', 'Dikkat hatası'], ['b', 'Boş']].map(([k, a]) => `<button class="${hTur === k ? 'on' : ''}" data-a="htur" data-v="${k}">${a} (${k === 'Hepsi' ? H.length : H.filter(x => x.v === k).length})</button>`).join('')}</div>
-    <div class="row" style="margin-bottom:8px">${testSecHtml}<select data-hf="grup" style="flex:1;min-width:170px"><option value="">Bütün dersler</option>${KG_AD.map(g => { const c = tH.filter(x => x.grup === g).length; return `<option value="${esc(g)}" ${g === hGrup ? 'selected' : ''}>${esc(g)}${c ? ' (' + c + ')' : ''}</option>`; }).join('')}</select>
-    ${hGrup ? `<select data-hf="konu" style="flex:2;min-width:180px"><option value="">Bütün konular</option>${konuItems(hGrup).map(k => { const c = tH.filter(x => x.grup === hGrup && x.konu === k).length; return `<option value="${esc(k)}" ${k === hKonu ? 'selected' : ''}>${esc(k)}${c ? ' (' + c + ')' : ''}</option>`; }).join('')}</select>` : ''}
+    <div class="row" style="margin-bottom:8px">${testSecHtml}<select data-hf="grup" style="flex:1;min-width:160px"><option value="">Bütün dersler</option>${KG_AD.map(g => { const c = tH.filter(x => x.grup === g).length; return `<option value="${esc(g)}" ${g === hGrup ? 'selected' : ''}>${esc(g)}${c ? ' (' + c + ')' : ''}</option>`; }).join('')}</select>
+    <select data-hf="konu" style="flex:2;min-width:180px"><option value="">Bütün konular${etkGrup ? ' (' + esc(etkGrup) + ')' : ''}</option>${kList.map(k => { const c = kSay[k] || 0; return `<option value="${esc(k)}" ${k === hKonu ? 'selected' : ''}>${esc(k)}${c ? ' (' + c + ')' : ''}</option>`; }).join('')}${kBos ? `<option value="__bos__" ${hKonu === '__bos__' ? 'selected' : ''}>Konu seçilmemiş (${kBos})</option>` : ''}</select>
     ${DILAY() ? '<button class="btn pri" data-a="kitaphataekle">📖 Kitaptan ekle</button><button class="btn" data-a="hataekle">＋ Hata ekle</button>' : ''}</div>
     <div class="row" style="margin-bottom:10px"><button class="btn" data-a="tumsec">☑ Görünenlerin hepsini seç (${F.length})</button>${odevSec.size ? '<button class="btn" data-a="secimtemizle">Seçimi temizle</button>' : ''}<button class="btn ok" data-a="odevolustur">📝 Ödev oluştur (${odevSec.size})</button>${DILAY() && F.length ? '<button class="btn" data-a="gorunencalis">🔁 Görünenleri çalış</button>' : ''}<span class="sp"></span><button class="btn" data-a="pdfindir">📄 PDF indir</button><button class="btn pri" data-a="yazdir">🖨 Yazdır</button></div></div>
     <div class="baski-baslik">Hatalarım${hKay ? ' · ' + esc(SK.ad[hKay]) : ''}${hTest ? ' · ' + esc(hTest) : ''} · ${hTur === 'Hepsi' ? 'tümü' : TURAD[hTur]}${hGrup ? ' · ' + hGrup : ''}${hKonu ? ' · ' + hKonu : ''} · ${F.filter(x => odevSec.has(x.k)).length || F.length} soru · ${new Date().toLocaleDateString('tr-TR')}</div>`;
@@ -1870,7 +1999,7 @@ function cizHatalarim(L) {
       ${x.s.f ? `<div class="soru">${guvenli(x.s.f)}</div>` : x.s.img ? `<div class="soru"><img src="${x.s.img}"></div>` : `<div class="mut sm" style="padding:10px;border:1px dashed var(--line);border-radius:8px">${x.kitapN != null ? `📖 <b>${esc(x.kitapAd)}</b> › ${esc(x.testAd || '')}${x.soruNo ? ' · ' + esc(x.soruNo) + '. soru' : ''}` : 'Soru görseli yok'}${DILAY() ? ' — dokun, fotoğraf / çözüm ekle' : ''}</div>`}
       <div class="noprint">${x.s.not || x.s.cimg ? `<div class="sm" style="margin-top:6px;color:var(--g2)"><b>✍ ${KOC() ? 'Dilay\'ın çözümü' : 'Çözümüm'}:</b> ${esc(x.s.not || '')}${x.s.cimg ? ' <span class="chip ok">📷 fotoğraf</span>' : ''}</div>` : `<div class="sm mut" style="margin-top:6px">✍ ${DILAY() ? 'Çözüm eklenmedi — dokun, çözüm ekle' : 'Çözüm yok'}</div>`}
       ${x.kn && (x.kn.not || x.kn.cimg) ? `<div class="sm" style="margin-top:4px;color:var(--blue)"><b>💬 ${KOC() ? 'Senin notun / çözümün' : 'Koç'}:</b> ${esc(x.kn.not || '')}${x.kn.cimg ? ' <span class="chip b">📷 çözüm fotoğrafı</span>' : ''}</div>` : ''}</div></div>
-      <div class="pq-bos"><span>Tekrar çöz</span></div></div>`;
+      <div class="pq-bos"><span>Tekrar çöz</span><div class="baski-siklar"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i></div></div></div>`;
   });
   return h + cevapAnahtari(BAS);
 }
@@ -1878,7 +2007,9 @@ function cizHatalarim(L) {
 function hataCevap(x) {
   if (x.manuel || String(x.k || '').startsWith('h|')) return { c: temizC((B.get('hata', x.id || x.k.slice(2)) || {}).cevap), sen: '' };
   if (!x.r || !x.a || !x.q) return { c: '', sen: '' };
-  const c = temizC(anahtarOf(x.r, x.a))[x.q - 1] || '', s = temizC((x.r.cevap || {})[x.a])[x.q - 1] || '';
+  const sObj = x.s || B.get('soru', x.k) || {};
+  const yedek = temizC(sObj.cevap || sObj.d || '')[0] || '';
+  const c = temizC(anahtarOf(x.r, x.a))[x.q - 1] || yedek || '', s = temizC((x.r.cevap || {})[x.a])[x.q - 1] || '';
   return { c: c === '*' ? 'iptal' : c, sen: s && s !== '-' ? s : (x.v === 'b' ? 'boş' : '') };
 }
 function cevapAnahtari(F) {
@@ -2025,49 +2156,379 @@ function kitaptanHataEkle() {
   cizSec();
 }
 
+/* ====== GUNLUK 20 SORULUK YAZDIRILABILIR TEST + A-B-C-D-E OPTIK KONTROL ====== */
+function gunlukTestBilgi(OZ0) {
+  const OZ = OZ0 || tekrarOzet();
+  const bgStr = dk(gunOf(new Date())), gKey = 'GUN|' + bgStr;
+  let g = B.get('tekrar', gKey);
+  let degisti = false;
+  if (!g || !Array.isArray(g.sorular)) {
+    g = { limit: OZ.limit, sorular: OZ.vade.slice(0, OZ.limit).map(x => x.k), secim: {}, sonuc: {} };
+    degisti = g.sorular.length > 0;
+  } else {
+    g = { limit: g.limit || OZ.limit, sorular: g.sorular.filter(k => OZ.tumMap[k]), secim: Object.assign({}, g.secim || {}), sonuc: Object.assign({}, g.sonuc || {}) };
+    if (!g.sorular.length && OZ.vade.length) {
+      g.sorular = OZ.vade.slice(0, OZ.limit).map(x => x.k);
+      degisti = true;
+    }
+  }
+  if (degisti && DILAY()) {
+    const ops = [{ s: 'tekrar', k: gKey, v: g }];
+    // 14 gunden eski GUN| kayitlarini temizle
+    const eskiSinir = dk(addD(gunOf(new Date()), -14));
+    Object.keys(B.hepsi('tekrar')).forEach(k => { if (k.startsWith('GUN|') && k.slice(4) < eskiSinir) ops.push({ s: 'tekrar', k, v: null }); });
+    setTimeout(() => B.yaz(ops), 10);
+  }
+  const liste = g.sorular.map(k => OZ.tumMap[k]).filter(Boolean);
+  return { OZ, bgStr, gKey, g, liste };
+}
+async function gunlukLimitGuncelle(yeniLimit) {
+  const OZ = tekrarOzet(), bgStr = dk(gunOf(new Date())), gKey = 'GUN|' + bgStr;
+  const g0 = B.get('tekrar', gKey);
+  if (!g0 || !Array.isArray(g0.sorular)) return;
+  const g = { limit: yeniLimit, sorular: g0.sorular.filter(k => OZ.tumMap[k]), secim: Object.assign({}, g0.secim || {}), sonuc: Object.assign({}, g0.sonuc || {}) };
+  if (g.sorular.length < yeniLimit) {
+    const mevcut = new Set(g.sorular);
+    OZ.vade.forEach(x => { if (g.sorular.length < yeniLimit && !mevcut.has(x.k)) { g.sorular.push(x.k); mevcut.add(x.k); } });
+  } else if (g.sorular.length > yeniLimit) {
+    const korunacak = [];
+    g.sorular.forEach(k => { if (g.sonuc[k] || korunacak.length < yeniLimit) korunacak.push(k); });
+    g.sorular = korunacak;
+  }
+  await B.yaz([{ s: 'tekrar', k: gKey, v: g }]);
+}
+async function gunlukSikSec(k, sik) {
+  const { gKey, g, OZ } = gunlukTestBilgi();
+  if (g.sonuc[k]) return;
+  if (tkOptikAninda) {
+    g.secim[k] = sik;
+    await gunlukDegerlendir([k], g, gKey, OZ);
+    return;
+  }
+  if (g.secim[k] === sik) delete g.secim[k];
+  else g.secim[k] = sik;
+  await B.yaz([{ s: 'tekrar', k: gKey, v: g }]);
+  const sy = scrollY; ciz(); scrollTo(0, sy);
+}
+async function gunlukDegerlendir(kList, g0, gKey0, OZ0) {
+  const jb = g0 ? { g: g0, gKey: gKey0, OZ: OZ0 } : gunlukTestBilgi();
+  const { g, gKey, OZ } = jb;
+  const ops = [];
+  let dSay = 0, ySay = 0, bSay = 0;
+  kList.forEach(k => {
+    const sec = g.secim[k];
+    if (!sec || g.sonuc[k]) return;
+    const x = OZ.tumMap[k]; if (!x) return;
+    const cv = hataCevap(x), dogru = (cv.c && /^[A-E]$/.test(cv.c)) ? cv.c : '';
+    if (!dogru) {
+      g.sonuc[k] = { sec, dogru: '', belirsiz: true, onceki: trOku(k) };
+      delete g.secim[k];
+      return;
+    }
+    const ok = sec === dogru;
+    const onceki = trOku(k);
+    const hsp = trSonrakiHesap(onceki, ok ? 'd' : 'y');
+    ops.push({ s: 'tekrar', k, v: hsp.v });
+    g.sonuc[k] = { sec, dogru, ok, gun: hsp.gun, onceki };
+    delete g.secim[k];
+    if (sec === '-') bSay++;
+    else if (ok) dSay++;
+    else ySay++;
+  });
+  ops.push({ s: 'tekrar', k: gKey, v: g });
+  await B.yaz(ops);
+  const sy = scrollY; ciz(); scrollTo(0, sy);
+  if (kList.length > 1 && (dSay + ySay + bSay > 0)) {
+    toast(`Kontrol edildi: ${dSay} doğru · ${ySay} yanlış${bSay ? ' · ' + bSay + ' boş' : ''}. Yanlışların doğru cevapları açıldı!`);
+  }
+}
+async function gunlukKontrolEt(kalanlariBosSay) {
+  const { g, gKey, OZ, liste } = gunlukTestBilgi();
+  const bekleyen = liste.map(x => x.k).filter(k => !g.sonuc[k]);
+  if (kalanlariBosSay) {
+    bekleyen.forEach(k => { if (!g.secim[k]) g.secim[k] = '-'; });
+  }
+  const secililer = bekleyen.filter(k => !!g.secim[k]);
+  if (!secililer.length) { toast('Önce en az bir sorunun şıkkını (A, B, C, D, E veya Boş) işaretle.'); return; }
+  await gunlukDegerlendir(secililer, g, gKey, OZ);
+}
+async function gunlukSoruGeriAl(k) {
+  const { g, gKey } = gunlukTestBilgi();
+  const sn = g.sonuc[k]; if (!sn) return;
+  const ops = [];
+  if (sn.onceki !== undefined) ops.push({ s: 'tekrar', k, v: sn.onceki || null });
+  if (sn.sec) g.secim[k] = sn.sec;
+  delete g.sonuc[k];
+  ops.push({ s: 'tekrar', k: gKey, v: g });
+  await B.yaz(ops);
+  const sy = scrollY; ciz(); scrollTo(0, sy);
+  toast('İşaret geri alındı — şıkkı düzeltebilirsin.');
+}
+async function gunlukTamOgrendim(k) {
+  const { g, gKey } = gunlukTestBilgi();
+  const sn = g.sonuc[k];
+  const baz = (sn && sn.onceki !== undefined) ? sn.onceki : trOku(k);
+  const hsp = trSonrakiHesap(baz, 'm');
+  if (sn) { sn.ok = true; sn.gun = hsp.gun; sn.mezun = true; }
+  await B.yaz([{ s: 'tekrar', k, v: hsp.v }, { s: 'tekrar', k: gKey, v: g }]);
+  const sy = scrollY; ciz(); scrollTo(0, sy);
+  toast('🌟 Harika! Soru "Öğrenildi" listesine alındı.');
+}
+async function gunlukBelirsizKaydet(k, sonuc) {
+  const { g, gKey, OZ } = gunlukTestBilgi();
+  const sn = g.sonuc[k] || {}, x = OZ.tumMap[k]; if (!x) return;
+  const ok = sonuc === 'd';
+  const onceki = sn.onceki !== undefined ? sn.onceki : trOku(k);
+  const hsp = trSonrakiHesap(onceki, ok ? 'd' : 'y');
+  const ops = [{ s: 'tekrar', k, v: hsp.v }];
+  if (ok && sn.sec && /^[A-E]$/.test(sn.sec) && !x.manuel) {
+    ops.push({ s: 'soru', k, v: Object.assign({}, B.get('soru', k) || {}, { cevap: sn.sec }) });
+  }
+  g.sonuc[k] = { sec: sn.sec || '-', dogru: ok && /^[A-E]$/.test(sn.sec) ? sn.sec : '', ok, gun: hsp.gun, onceki };
+  ops.push({ s: 'tekrar', k: gKey, v: g });
+  await B.yaz(ops);
+  const sy = scrollY; ciz(); scrollTo(0, sy);
+}
+async function gunlukTestYenile(filtreden) {
+  const { g, gKey, OZ } = gunlukTestBilgi();
+  if (Object.keys(g.sonuc).length || Object.keys(g.secim).length) {
+    if (!await onayla('Bugünkü test listesi yenilensin mi?\n(Henüz kaydetmediğin şık seçimleri sıfırlanır.)', 'Evet, yenile', true)) return;
+  }
+  const f = arr => !filtreden ? arr : arr.filter(x =>
+    (tkKaynak === 'tumu' || (tkKaynak === 'kitap' ? x.kitapN != null : x.kitapN == null)) &&
+    (!tkKitap || String(x.kitapN) === tkKitap) && (!tkGrup || x.grup === tkGrup) && (!tkKonu || (tkKonu === '__bos__' ? !x.konu : x.konu === tkKonu)));
+  const havuz = [...f(OZ.vade), ...f(OZ.bekle)];
+  const yeni = havuz.slice(0, OZ.limit).map(x => x.k);
+  if (!yeni.length) { toast('Bu seçimde soru bulunamadı.'); return; }
+  await B.yaz([{ s: 'tekrar', k: gKey, v: { limit: OZ.limit, sorular: yeni, secim: {}, sonuc: {} } }]);
+  tkAcikSorular.clear();
+  ciz();
+  toast(`Bugünkü ${yeni.length} soruluk test hazır!`);
+}
+async function gunlukEkstraEkle(adet) {
+  const { g, gKey, OZ } = gunlukTestBilgi();
+  const mevcut = new Set(g.sorular);
+  let ekl = 0;
+  OZ.vade.forEach(x => { if (ekl < adet && !mevcut.has(x.k)) { g.sorular.push(x.k); mevcut.add(x.k); ekl++; } });
+  if (!ekl) { toast('Eklenecek başka bekleyen soru kalmadı!'); return; }
+  await B.yaz([{ s: 'tekrar', k: gKey, v: g }]);
+  ciz();
+  toast(`+${ekl} soru bugünkü testin sonuna eklendi.`);
+}
+async function gunlukYazdir() {
+  if (tab !== 'tekrar') { location.hash = '#tekrar'; ciz(); }
+  document.body.classList.add('baski-hazir');
+  try {
+    const imgs = [...document.querySelectorAll('#app .sadece-baski img')];
+    await Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; })));
+    await new Promise(r => setTimeout(r, 80));
+    window.print();
+  } finally {
+    document.body.classList.remove('baski-hazir');
+  }
+}
+function gunlukBaskiHtml(liste, bgStr) {
+  if (!liste.length) return '';
+  const tarihTr = parseD(bgStr).toLocaleDateString('tr-TR');
+  let out = '';
+  for (let i = 0; i < liste.length; i += 2) {
+    const cift = liste.slice(i, i + 2);
+    out += `<div class="baski-sayfa ${i === 0 ? 'ilk' : ''}">
+      ${i === 0 ? `<div class="baski-baslik">Günlük Hata Tekrar Testi · ${tarihTr} · ${liste.length} Soru (Çözümsüz — İşaretlerini Dilay Takip'e Gir)</div>` : ''}
+      ${cift.map((x, j) => {
+        const no = i + j + 1;
+        return `<div class="pq">
+          <div class="pq-sol">
+            <div class="row" style="margin-bottom:5px;gap:6px">
+              <b><span class="pqno">${no}.</span> ${esc(x.baslik)}</b>
+              <span class="mut sm">${esc(x.kaynak)}</span>
+              ${x.konu ? `<span class="chip b">${esc(x.konu)}</span>` : ''}
+            </div>
+            ${x.s.f ? `<div class="soru">${guvenli(x.s.f)}</div>`
+              : x.s.img ? `<div class="soru"><img src="${x.s.img}"></div>`
+              : `<div class="mut sm" style="padding:14px;border:1px dashed #999;border-radius:8px">📖 <b>${esc(x.kaynak)}</b> › ${esc(x.baslik)}</div>`}
+          </div>
+          <div class="pq-bos"><span>Tekrar çöz</span><div class="baski-siklar"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i></div></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+  return `<div class="sadece-baski">${out}</div>`;
+}
+
 /* ====== TEKRAR SEKMESI (ARALIKLI TEKRAR TAKIBI) ====== */
 function cizTekrar(L, OZ0) {
   const OZ = OZ0 || tekrarOzet(L);
+  const { bgStr, g, liste: gunlukList } = gunlukTestBilgi(OZ);
+  const filtreAktif = tkKaynak !== 'tumu' || !!tkKitap || !!tkGrup || !!tkKonu;
   const f = arr => arr.filter(x =>
     (tkKaynak === 'tumu' || (tkKaynak === 'kitap' ? x.kitapN != null : x.kitapN == null)) &&
     (!tkKitap || String(x.kitapN) === tkKitap) &&
-    (!tkGrup || x.grup === tkGrup)
+    (!tkGrup || x.grup === tkGrup) &&
+    (!tkKonu || (tkKonu === '__bos__' ? !x.konu : x.konu === tkKonu))
   );
-  const vade = f(OZ.vade), bugun = vade.slice(0, OZ.hedefKalan), fazla = vade.slice(bugun.length);
+  const gSet = new Set(gunlukList.map(x => x.k));
+  const fazla = f(OZ.vade).filter(x => !gSet.has(x.k));
   const kronik = f(OZ.kronik), bekle = f(OZ.bekle), ogren = f(OZ.ogren), plansiz = f(OZ.plansiz);
-  const yuzde = Math.min(100, Math.round(100 * OZ.bugunYap / OZ.limit));
-  // kitabi olan hatalarin kitap listesi
-  const kMap = {};
-  OZ.tumu.forEach(x => { if (x.kitapN != null) kMap[x.kitapN] = (kMap[x.kitapN] || 0) + 1; });
+
+  let gDogru = 0, gYanlis = 0, gBos = 0, gCozulen = 0, gSecili = 0;
+  gunlukList.forEach(x => {
+    const sn = g.sonuc[x.k];
+    if (sn) {
+      gCozulen++;
+      if (sn.sec === '-') gBos++;
+      else if (sn.ok) gDogru++;
+      else gYanlis++;
+    } else if (g.secim[x.k]) gSecili++;
+  });
+  const gKalan = Math.max(0, gunlukList.length - gCozulen);
+  const hepsiBitti = gunlukList.length > 0 && gKalan === 0;
+  const yuzde = gunlukList.length ? Math.min(100, Math.round(100 * gCozulen / gunlukList.length)) : Math.min(100, Math.round(100 * OZ.bugunYap / OZ.limit));
+
+  const kMap = {}, tkKonuSay = {};
+  OZ.tumu.forEach(x => {
+    if (x.kitapN != null) kMap[x.kitapN] = (kMap[x.kitapN] || 0) + 1;
+    if ((tkKaynak === 'tumu' || (tkKaynak === 'kitap' ? x.kitapN != null : x.kitapN == null)) && (!tkKitap || String(x.kitapN) === tkKitap) && (!tkGrup || x.grup === tkGrup)) {
+      if (x.konu) tkKonuSay[x.konu] = (tkKonuSay[x.konu] || 0) + 1;
+    }
+  });
+  const tkKonuList = tkGrup ? [...new Set([...konuItems(tkGrup), ...Object.keys(tkKonuSay)])].filter(k => tkKonuSay[k]) : Object.keys(tkKonuSay).sort((a, b) => a.localeCompare(b, 'tr'));
   const kIds = Object.keys(kMap).sort((a, b) => (kitapBul(a)?.name || '').localeCompare(kitapBul(b)?.name || '', 'tr'));
-  let h = `<div class="card" style="margin-bottom:12px;border-color:${OZ.hedefTamam ? 'rgba(46,160,90,.55)' : 'var(--line)'}">
+
+  let h = `<div class="noprint">`;
+  h += `<div class="card" style="margin-bottom:12px;border-color:${hepsiBitti ? 'rgba(46,160,90,.55)' : 'var(--line)'}">
     <div class="row" style="gap:8px;align-items:center">
-      <div><b style="font-size:15px">🎯 Günlük Tekrar Hedefi: <span style="color:${OZ.hedefTamam ? 'var(--g2)' : 'var(--blue)'}">${OZ.bugunYap} / ${OZ.limit} soru</span></b>
-        <div class="mut sm" style="margin-top:2px">Her gün sadece koyduğun limit kadar soru karşına çıkar; fazlası yarına sırayla yayılır.</div>
+      <div><b style="font-size:15px">🎯 Günlük Yazdırılabilir Test: <span style="color:${hepsiBitti ? 'var(--g2)' : 'var(--blue)'}">${gCozulen} / ${gunlukList.length || OZ.limit} soru</span></b>
+        <div class="mut sm" style="margin-top:2px">1) <b>${gunlukList.length || OZ.limit} soruyu yazdır</b> ve kağıtta çöz · 2) Aşağıdan <b>A-B-C-D-E</b> işaretle · 3) Yanlışların cevabı hemen açılır ve tekrar sırasına girer.</div>
       </div>
       <span class="sp"></span>
-      ${DILAY() ? `<div class="chips" style="margin:0"><span class="mut sm" style="align-self:center;margin-right:2px">Günlük limit:</span>${[10, 15, 20, 25].map(n => `<button class="${OZ.limit === n ? 'on' : ''}" data-a="tklimit" data-v="${n}">${n}</button>`).join('')}</div>` : ''}
+      ${DILAY() ? `<div class="chips" style="margin:0"><span class="mut sm" style="align-self:center;margin-right:2px">Günlük soru:</span>${[10, 15, 20, 25, 30].map(n => `<button class="${OZ.limit === n ? 'on' : ''}" data-a="tklimit" data-v="${n}">${n}</button>`).join('')}</div>` : ''}
     </div>
-    <div class="tkprog" style="margin:10px 0 0;height:8px"><i style="width:${yuzde}%;background:${OZ.hedefTamam ? 'var(--g2)' : 'var(--blue)'}"></i></div>
+    <div class="tkprog" style="margin:10px 0 0;height:8px"><i style="width:${yuzde}%;background:${hepsiBitti ? 'var(--g2)' : 'var(--blue)'}"></i></div>
   </div>`;
+
   h += `<div class="big" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-    <div class="stat" style="${!OZ.hedefTamam && bugun.length ? 'border-color:var(--r)' : 'border-color:rgba(46,160,90,.45)'}"><b style="color:${!OZ.hedefTamam && bugun.length ? 'var(--r2)' : 'var(--g2)'}">${OZ.hedefTamam ? '✓' : bugun.length}</b><span>${OZ.hedefTamam ? 'bugünlük tamam' : 'bugün kalan'}</span></div>
-    <div class="stat"><b style="color:var(--blue)">${OZ.bugunYap}/${OZ.limit}</b><span>bugün çözülen</span></div>
+    <div class="stat" style="${gKalan ? 'border-color:var(--r)' : 'border-color:rgba(46,160,90,.45)'}"><b style="color:${gKalan ? 'var(--r2)' : 'var(--g2)'}">${hepsiBitti ? '✓' : gKalan}</b><span>${hepsiBitti ? 'bugünlük tamam' : 'bugün kalan'}</span></div>
+    <div class="stat"><b style="color:var(--g2)">${gDogru}D · <span style="color:var(--r2)">${gYanlis}Y</span>${gBos ? ` · <span class="mut">${gBos}B</span>` : ''}</b><span>bugünkü test skoru</span></div>
     <div class="stat" style="${kronik.length ? 'border-color:var(--o)' : ''}"><b style="color:${kronik.length ? '#ffaa55' : 'var(--mut)'}">${kronik.length}</b><span>🔥 sürekli yanlış</span></div>
     <div class="stat"><b style="color:var(--g2)">${ogren.length}</b><span>✓ öğrenildi</span></div>
   </div>`;
-  h += `<div class="row" style="margin:12px 0 8px">
-    ${DILAY() && !OZ.hedefTamam && bugun.length ? `<button class="btn pri" data-a="tkbasla" data-v="vade">▶ Bugünkü tekrara başla (${bugun.length} soru)</button>` : ''}
-    ${DILAY() && OZ.hedefTamam && vade.length ? `<button class="btn" data-a="tkbasla" data-v="ekstra5">➕ İstersem +5 soru daha çözeyim</button>` : ''}
-    ${DILAY() && kronik.length ? `<button class="btn" style="border-color:var(--o);color:#ffaa55" data-a="tkbasla" data-v="kronik">🔥 Sürekli yanlışları çalış (${Math.min(kronik.length, OZ.limit)})</button>` : ''}
-    ${DILAY() ? `<button class="btn ok" data-a="kitaphataekle">📖 Kitaptan hata ekle</button>` : ''}
-    <span class="sp"></span>
-    ${DILAY() && plansiz.length ? `<button class="btn sm" data-a="tkhepsinial">📥 Eski ${plansiz.length} hatayı havuza al</button>` : ''}
-  </div>`;
-  h += `<div class="chips" style="margin-bottom:8px">${[['tumu', 'Tümü'], ['kitap', '📖 Sadece Kitaplar'], ['deneme', '📝 Sadece Denemeler']].map(([k, a]) => `<button class="${tkKaynak === k ? 'on' : ''}" data-a="tkkay" data-v="${k}">${a}</button>`).join('')}</div>`;
-  h += `<div class="row" style="margin-bottom:10px">
-    ${kIds.length ? `<select data-tkf="kitap" style="flex:1;min-width:180px"><option value="">Bütün kitaplar</option>${kIds.map(n => `<option value="${n}" ${tkKitap === n ? 'selected' : ''}>${esc(kitapBul(n)?.name || ('Kitap #' + n))} (${kMap[n]})</option>`).join('')}</select>` : ''}
-    <select data-tkf="grup" style="flex:1;min-width:160px"><option value="">Bütün dersler</option>${KG_AD.map(g => { const c = OZ.tumu.filter(x => x.grup === g).length; return c ? `<option value="${esc(g)}" ${tkGrup === g ? 'selected' : ''}>${esc(g)} (${c})</option>` : ''; }).join('')}</select>
+
+  if (gunlukList.length) {
+    h += `<div class="row" style="margin:12px 0 10px;gap:8px">
+      <button class="btn pri" data-a="tkyazdir">🖨 ${gunlukList.length} Soruyu Yazdır (Her Sayfada 2 Soru)</button>
+      <button class="btn" data-a="tkpdf">📄 PDF İndir</button>
+      ${DILAY() ? `<button class="btn" data-a="tkbasla" data-v="gunluk">▶ Ekranda Tek Tek Çöz</button>` : ''}
+      <button class="btn sm" data-a="tkhepsigor">${tkAcikSorular.size >= gunlukList.length ? '🙈 Soruları Gizle' : '👁 Tüm Soruları Göster'}</button>
+      <span class="sp"></span>
+      ${DILAY() ? `<button class="btn sm ok" data-a="kitaphataekle">📖 Kitaptan hata ekle</button>` : ''}
+      ${DILAY() && plansiz.length ? `<button class="btn sm" data-a="tkhepsinial">📥 Eski ${plansiz.length} hatayı havuza al</button>` : ''}
+    </div>`;
+
+    // Optik Test Formu Karti
+    const net = fmt(gDogru - gYanlis / 4);
+    h += `<div class="card" style="border-color:${hepsiBitti ? 'rgba(46,160,90,.55)' : 'rgba(79,140,255,.45)'}">
+      <div class="row" style="margin-bottom:10px;gap:8px">
+        <div>
+          <b style="font-size:15px">${hepsiBitti ? `🎉 Bugünkü ${gunlukList.length} Soruluk Test Tamamlandı!` : `📝 Bugünkü Testim (${gunlukList.length} Soru) — Optik İşaretleme`}</b>
+          <div class="mut sm" style="margin-top:2px">${gCozulen ? `Skor: <b style="color:var(--g2)">${gDogru} Doğru</b> · <b style="color:var(--r2)">${gYanlis} Yanlış</b>${gBos ? ` · <b>${gBos} Boş</b>` : ''} · <b>${net} Net</b>` : 'Kağıtta çözdükten sonra numaralara göre şıkları işaretle.'}</div>
+        </div>
+        <span class="sp"></span>
+        ${DILAY() ? `<div class="seg" title="Kontrol şekli">
+          <button class="${!tkOptikAninda ? 'on' : ''}" data-a="tkmod" data-v="optik">📋 Optik Modu</button>
+          <button class="${tkOptikAninda ? 'on' : ''}" data-a="tkmod" data-v="aninda">⚡ Anında Kontrol</button>
+        </div>` : ''}
+      </div>`;
+
+    if (DILAY() && !tkOptikAninda && gKalan > 0) {
+      h += `<div class="row" style="margin-bottom:10px;padding:8px 11px;border-radius:10px;background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.35)">
+        <span class="sm">İşaretlenen: <b>${gSecili} / ${gKalan}</b> kalan soru</span>
+        <span class="sp"></span>
+        <button class="btn ok sm" data-a="tkkontrol" data-v="secili" ${gSecili ? '' : 'disabled'}>✅ İşaretlediklerimi Kontrol Et (${gSecili})</button>
+        ${gSecili > 0 && gSecili < gKalan ? `<button class="btn sm" data-a="tkkontrol" data-v="hepsi">Kalanları Boş Sayarak Bitir</button>` : ''}
+      </div>`;
+    }
+
+    gunlukList.forEach((x, idx) => {
+      const no = idx + 1, sn = g.sonuc[x.k], sec = sn ? sn.sec : (g.secim[x.k] || ''), acik = tkAcikSorular.has(x.k);
+      const kr = trKronik(x.tr);
+      const rowCls = sn ? (sn.belirsiz ? 'secili' : sn.ok ? 'dogru' : 'yanlis') : (sec ? 'secili' : '');
+      const sikBtns = ['A', 'B', 'C', 'D', 'E'].map(harf => {
+        let cls = 'sik';
+        if (sn && !sn.belirsiz) {
+          if (harf === sn.dogru) cls += ' dogru';
+          else if (harf === sn.sec && !sn.ok) cls += ' yanlis';
+        } else if (sec === harf) cls += ' sec';
+        return `<button class="${cls}" data-tkk="${esc(x.k)}" data-sik="${harf}" ${sn || !DILAY() ? 'disabled' : ''}>${harf}</button>`;
+      }).join('');
+      const bosCls = 'sik bos' + (sn && !sn.belirsiz ? (sn.sec === '-' ? ' yanlis' : '') : (sec === '-' ? ' sec' : ''));
+      const bosBtn = `<button class="${bosCls}" data-tkk="${esc(x.k)}" data-sik="-" ${sn || !DILAY() ? 'disabled' : ''}>Boş</button>`;
+
+      h += `<div class="optik-row ${rowCls}">
+        <div class="optik-ust">
+          <span class="optik-no">${no}</span>
+          <div class="optik-bilgi">
+            <div class="row" style="gap:6px">
+              <b>${esc(x.baslik)}</b>
+              <span class="mut sm">${x.kitapN != null ? '📖 ' : '📝 '}${esc(x.kaynak)}</span>
+              ${x.konu ? `<span class="chip b">${esc(x.konu)}</span>` : ''}
+              ${kr ? `<span class="chip kr">🔥 Kronik</span>` : ''}
+            </div>
+            <div class="row" style="gap:6px;margin-top:4px">
+              <button class="btn sm" style="padding:2px 8px;font-size:11.5px" data-tkgor="${esc(x.k)}">${acik ? '🙈 Soruyu gizle' : '👁 Soruyu gör'}</button>
+              <button class="btn sm" style="padding:2px 8px;font-size:11.5px" data-tksor="${esc(x.k)}">✎ Not / Çözüm</button>
+              ${sn && !sn.belirsiz && sn.ok ? `<span class="chip ok">✓ Doğru (${sn.dogru}) · ${sn.mezun ? 'Öğrenildi 🌟' : sn.gun + ' gün sonra'}</span>` : ''}
+              ${sn && !sn.belirsiz && sn.ok && !sn.mezun && DILAY() ? `<button class="btn sm" style="padding:2px 8px;font-size:11px;color:var(--g2);border-color:rgba(46,160,90,.45)" data-tktam="${esc(x.k)}">🌟 Tam öğrendim</button>` : ''}
+              ${sn && DILAY() ? `<button class="btn sm" style="padding:2px 8px;font-size:11px" data-tkgeri="${esc(x.k)}" title="Yanlış şıkka bastıysan geri al">↩ Düzelt</button>` : ''}
+            </div>
+          </div>
+          <div class="siklar">${sikBtns}${bosBtn}</div>
+        </div>
+        ${acik ? `<div style="margin-top:8px">${x.s.f ? `<div class="soru">${guvenli(x.s.f)}</div>` : x.s.img ? `<div class="soru"><img src="${x.s.img}"></div>` : `<div class="mut sm" style="padding:8px">Soru fotoğrafı yok — ${esc(x.kaynak)} › ${esc(x.baslik)}</div>`}</div>` : ''}
+        ${sn && sn.belirsiz ? `<div class="cevap-kutu">Bu eski deneme sorusunun cevap anahtarı kayıtlı değil (${sn.sec === '-' ? 'Boş' : sn.sec + ' seçtin'}). Sonucun nasıldı?
+          <button class="btn sm ok" style="margin-left:6px" data-tkbel="${esc(x.k)}" data-sonuc="d">✓ Doğru yaptım</button>
+          <button class="btn sm no" style="margin-left:4px" data-tkbel="${esc(x.k)}" data-sonuc="y">✗ Yanlış / Boş</button></div>` : ''}
+        ${sn && !sn.belirsiz && !sn.ok ? `<div class="cevap-kutu">
+          <b>❌ ${sn.sec === '-' ? 'Boş bıraktın' : `Yanlış — Senin cevabın: ${esc(sn.sec)}`}</b> &nbsp;→&nbsp; <b style="color:var(--g2);font-size:14px">🔑 Doğru Cevap: ${esc(sn.dogru)}</b>
+          <span class="mut sm" style="margin-left:6px">(Yarın tekrar karşına çıkacak)</span>
+          ${x.s.not ? `<div class="sm" style="margin-top:6px;color:var(--g2);white-space:pre-wrap"><b>✍ Çözüm notu:</b> ${esc(x.s.not)}</div>` : ''}
+          ${x.s.cimg ? `<div class="cozum"><img src="${x.s.cimg}"></div>` : ''}
+          ${x.s.b ? `<div class="cozum">${guvenli(x.s.b)}</div>` : ''}
+          ${x.kn && (x.kn.not || x.kn.cimg) ? `<div class="sm" style="margin-top:6px;color:var(--blue)"><b>💬 Koç:</b> ${esc(x.kn.not || '')}${x.kn.cimg ? `<div class="cozum"><img src="${x.kn.cimg}"></div>` : ''}</div>` : ''}
+        </div>` : ''}
+      </div>`;
+    });
+
+    if (DILAY() && !tkOptikAninda && gKalan > 0) {
+      h += `<div class="row" style="margin-top:10px">
+        <button class="btn sm" data-a="tkyenile">🔄 Test Sorularını Yenile</button>
+        <span class="sp"></span>
+        <button class="btn ok" data-a="tkkontrol" data-v="secili" ${gSecili ? '' : 'disabled'}>✅ İşaretlediklerimi Kontrol Et (${gSecili})</button>
+        ${gSecili < gKalan ? `<button class="btn" data-a="tkkontrol" data-v="hepsi">Testi Bitir (Boşlarla Kontrol Et)</button>` : ''}
+      </div>`;
+    } else if (DILAY() && hepsiBitti) {
+      h += `<div class="row" style="margin-top:10px">
+        <span class="sm" style="color:var(--g2);font-weight:700">✓ Bugünkü hedefin tamam! Yanlış yaptığın ${gYanlis + gBos} soru yarınki sıraya alındı.</span>
+        <span class="sp"></span>
+        ${OZ.fazlaVade.length ? `<button class="btn sm" data-a="tkekstra5">➕ İstersem +5 Soru Daha Ekle</button>` : ''}
+      </div>`;
+    }
+    h += `</div>`;
+  } else {
+    h += `<div class="card" style="margin-top:12px;border-color:rgba(46,160,90,.45)"><b style="color:var(--g2)">✓ Bugün bekleyen tekrarın kalmadı!</b><div class="mut sm" style="margin-top:4px">${bekle.length ? `Sıradaki tekrar: <b>${trEtiket(bekle[0].tr).txt}</b> (${bekle.length} soru takvimde).` : 'Kitapların içindeki testlerden "＋ Hata" diyerek yeni yapamadığın soruları ekleyebilirsin.'}</div></div>`;
+  }
+
+  // Filtreler ve Havuz Detaylari
+  h += `<div class="card" style="margin-top:10px">
+    <div class="row" style="margin-bottom:8px"><b>🔍 Havuzu Süz / Özel Test Oluştur</b><span class="sp"></span>
+      ${DILAY() && filtreAktif ? `<button class="btn sm pri" data-a="tkyenile" data-v="filtre">🎯 Bu Seçimden ${OZ.limit} Soruluk Test Kur</button>` : ''}
+    </div>
+    <div class="chips" style="margin-bottom:8px">${[['tumu', 'Tümü'], ['kitap', '📖 Sadece Kitaplar'], ['deneme', '📝 Sadece Denemeler']].map(([k, a]) => `<button class="${tkKaynak === k ? 'on' : ''}" data-a="tkkay" data-v="${k}">${a}</button>`).join('')}</div>
+    <div class="row">
+      ${kIds.length ? `<select data-tkf="kitap" style="flex:1;min-width:180px"><option value="">Bütün kitaplar</option>${kIds.map(n => `<option value="${n}" ${tkKitap === n ? 'selected' : ''}>${esc(kitapBul(n)?.name || ('Kitap #' + n))} (${kMap[n]})</option>`).join('')}</select>` : ''}
+      <select data-tkf="grup" style="flex:1;min-width:160px"><option value="">Bütün dersler</option>${KG_AD.map(g2 => { const c = OZ.tumu.filter(x => x.grup === g2).length; return c ? `<option value="${esc(g2)}" ${tkGrup === g2 ? 'selected' : ''}>${esc(g2)} (${c})</option>` : ''; }).join('')}</select>
+      ${tkKonuList.length ? `<select data-tkf="konu" style="flex:1;min-width:170px"><option value="">Bütün konular</option>${tkKonuList.map(k => `<option value="${esc(k)}" ${tkKonu === k ? 'selected' : ''}>${esc(k)} (${tkKonuSay[k]})</option>`).join('')}</select>` : ''}
+    </div>
   </div>`;
 
   const satir = x => {
@@ -2080,19 +2541,12 @@ function cizTekrar(L, OZ0) {
     </div>`;
   };
 
-  if (OZ.hedefTamam) {
-    h += `<div class="card" style="border-color:rgba(46,160,90,.55)"><b style="color:var(--g2);font-size:15px">🎉 Bugünkü ${OZ.limit} soruluk hedefin tamam!</b><div class="mut sm" style="margin-top:4px">Eline sağlık, bugünlük bu kadar yeter. Sıradaki sorular yarına düzenli şekilde gelecek — kendini hiç yormana gerek yok.</div></div>`;
-  } else if (bugun.length) {
-    h += `<div class="card" style="border-color:rgba(224,85,85,.45)"><h3 style="color:var(--r2)">⏰ Bugünkü sıran (${bugun.length} soru)</h3>${bugun.map(satir).join('')}</div>`;
-  } else {
-    h += `<div class="card" style="border-color:rgba(46,160,90,.45)"><b style="color:var(--g2)">✓ Bugün bekleyen tekrarın kalmadı!</b><div class="mut sm" style="margin-top:4px">${bekle.length ? `Sıradaki tekrar: <b>${trEtiket(bekle[0].tr).txt}</b> (${bekle.length} soru takvimde).` : 'Kitapların içindeki testlerden "＋ Hata" diyerek yeni yapamadığın soruları ekleyebilirsin.'}</div></div>`;
-  }
   if (fazla.length) {
     h += `<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--mut)">📦 Sıradaki havuz — yarınlara yayılacak (${fazla.length} soru)</summary><div class="mut sm" style="margin:6px 0">Bunlar bugün karşına çıkmaz; her gün en fazla ${OZ.limit} soru olacak şekilde sırayla gelir.</div>${fazla.slice(0, 30).map(satir).join('')}${fazla.length > 30 ? `<div class="mut sm" style="margin-top:6px">… ve ${fazla.length - 30} soru daha.</div>` : ''}</details>`;
   }
-  const krBaska = kronik.filter(x => !bugun.includes(x));
+  const krBaska = kronik.filter(x => !gSet.has(x.k));
   if (krBaska.length) {
-    h += `<details class="card" style="border-color:rgba(232,113,10,.35)"><summary style="cursor:pointer;font-weight:700;color:#ffaa55">🔥 Sürekli yanlış yaptıkların — Yakın takip (${krBaska.length})</summary><div class="mut sm" style="margin:6px 0">Üst üste 3 kez doğru yapana kadar öncelikli olarak günlük ${OZ.limit} soruluk sıranın başına alınır.</div>${krBaska.slice(0, 30).map(satir).join('')}</details>`;
+    h += `<details class="card" style="border-color:rgba(232,113,10,.35)"><summary style="cursor:pointer;font-weight:700;color:#ffaa55">🔥 Sürekli yanlış yaptıkların — Yakın takip (${krBaska.length})</summary><div class="mut sm" style="margin:6px 0">Üst üste 3 kez doğru yapana kadar öncelikli olarak günlük ${OZ.limit} soruluk testin başına alınır.</div>${krBaska.slice(0, 30).map(satir).join('')}</details>`;
   }
   if (bekle.length) {
     h += `<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--blue)">📅 Yaklaşan tekrar takvimi (${bekle.length})</summary><div style="margin-top:8px">${bekle.slice(0, 40).map(satir).join('')}${bekle.length > 40 ? `<div class="mut sm" style="margin-top:6px">… ve ${bekle.length - 40} soru daha.</div>` : ''}</div></details>`;
@@ -2103,20 +2557,20 @@ function cizTekrar(L, OZ0) {
   if (plansiz.length) {
     h += `<details class="card"><summary style="cursor:pointer;font-weight:700;color:var(--mut)">📋 Tekrar havuzuna henüz alınmamış eski hatalar (${plansiz.length})</summary><div class="mut sm" style="margin:6px 0">Yukarıdaki "Eski hataları havuza al" düğmesine basarsan bunlar da günlük ${OZ.limit} soru limitinin içinde sırayla sorulur.</div>${plansiz.slice(0, 30).map(satir).join('')}</details>`;
   }
-  h += `<div class="mut sm" style="margin-top:8px"><b>Nasıl çalışır?</b> Her gün en fazla <b>${OZ.limit} soru</b> önüne gelir (üstte değiştirebilirsin). Doğru yaptıkça soru 2 → 5 → 12 → 25 → 45 gün sonra sorulur. Yanlış yaptıkların öncelikli olarak yarınki sıranın başına alınır.</div>`;
-  return h;
+  h += `<div class="mut sm" style="margin-top:8px"><b>Nasıl çalışır?</b> Her gün <b>${OZ.limit} soruluk</b> testin hazırlanır; yazdırıp çözdükten sonra A-B-C-D-E şıklarını işaretlersin. Doğru yaptıkların 2 → 5 → 12 → 25 → 45 gün sonraya ertelenir; yanlış/boş yaptıklarının doğru cevabı açılır ve yarın tekrar karşına çıkar.</div>`;
+  h += `</div>`;
+  return h + gunlukBaskiHtml(gunlukList, bgStr);
 }
 
 /* ====== INTERAKTIF TEKRAR (SORU SORMA) SEANSI ====== */
 let TK = null;
 function tekrarBaslat(liste, baslik) {
   if (!liste || !liste.length) { toast('Çalışılacak soru yok.'); return; }
-  // guncel nesneleri al
   const tumMap = {};
   hataTumu(denemeler()).forEach(x => tumMap[x.k] = x);
   const kuyruk = liste.map(x => tumMap[x.k || x] || x).filter(Boolean);
   if (!kuyruk.length) { toast('Çalışılacak soru yok.'); return; }
-  TK = { baslik: baslik || 'Hata Tekrarı', kuyruk, i: 0, goster: false, d: 0, z: 0, y: 0, yeniden: new Set() };
+  TK = { baslik: baslik || 'Hata Tekrarı', kuyruk, i: 0, goster: false, secilen: null, d: 0, z: 0, y: 0, yeniden: new Set() };
   tekrarCiz();
 }
 function tekrarCiz() {
@@ -2128,19 +2582,70 @@ function tekrarCiz() {
     else ciz();
   };
   if (TK.i >= TK.kuyruk.length) {
-    const gunY = trBugunYapilan(), lim = trGunLimit(), tam = gunY >= lim;
-    bx.innerHTML = `<div class="mh"><b style="font-size:16px">${tam ? `🎉 Bugünkü ${lim} soruluk hedefin tamam!` : '🎉 Tekrar tamamlandı'}</b><span class="sp"></span><button class="btn" id="tkbit">✕</button></div>
-      <div class="big" style="margin:12px 0"><div class="stat"><b style="color:var(--g2)">${TK.d}</b><span>doğru çözdün</span></div><div class="stat"><b style="color:var(--gold)">${TK.z}</b><span>zorlandın</span></div><div class="stat"><b style="color:var(--r2)">${TK.y}</b><span>tekrar yanlış</span></div></div>
-      <div class="card mut sm">${tam ? `Eline sağlık! Bugün <b>${gunY}/${lim}</b> soru çözdün, bugünlük bu kadar yeter.` : (TK.y ? `Yanlış yaptığın <b>${TK.y} soru</b> yarınki sıranın başına alındı.` : 'Harika! Sorular bir sonraki tekrar tarihlerine ertelendi.')}</div>
+    const net = fmt(TK.d - TK.y / 4);
+    bx.innerHTML = `<div class="mh"><b style="font-size:16px">🎉 Test Tamamlandı!</b><span class="sp"></span><button class="btn" id="tkbit">✕</button></div>
+      <div class="big" style="margin:12px 0"><div class="stat"><b style="color:var(--g2)">${TK.d}</b><span>doğru</span></div><div class="stat"><b style="color:var(--r2)">${TK.y}</b><span>yanlış / boş</span></div><div class="stat"><b style="color:var(--blue)">${net}</b><span>net</span></div></div>
+      <div class="card mut sm">${TK.y ? `Yanlış veya boş yaptığın <b>${TK.y} soru</b> yarın tekrar karşına çıkacak şekilde sıraya alındı.` : 'Harika! Bütün sorular bir sonraki tekrar tarihlerine ertelendi.'}</div>
       <div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn pri" id="tkbit2">Tamam</button></div>`;
     $('#modal2').classList.add('on');
     $('#tkbit').onclick = $('#tkbit2').onclick = kapat;
     return;
   }
   const x = TK.kuyruk[TK.i], tr = trOku(x.k), kr = trKronik(tr), pct = Math.round(100 * TK.i / TK.kuyruk.length);
-  const cv = hataCevap(x);
-  const pY = trSonrakiHesap(tr, 'y'), pZ = trSonrakiHesap(tr, 'z'), pD = trSonrakiHesap(tr, 'd');
-  const tekrarMi = TK.yeniden.has(x.k) && TK.i >= TK.kuyruk.length - TK.yeniden.size;
+  const cv = hataCevap(x), dogru = (cv.c && /^[A-E]$/.test(cv.c)) ? cv.c : '';
+  const pZ = trSonrakiHesap(tr, 'z'), pD = trSonrakiHesap(tr, 'd');
+  const sn = TK.secilen;
+
+  let altHtml = '';
+  if (dogru) {
+    const sikBtns = ['A', 'B', 'C', 'D', 'E'].map(harf => {
+      let cls = 'sik';
+      if (sn) {
+        if (harf === dogru) cls += ' dogru';
+        else if (harf === sn.sec && !sn.ok) cls += ' yanlis';
+      }
+      return `<button class="${cls}" data-tkm-sik="${harf}" ${sn ? 'disabled' : ''}>${harf}</button>`;
+    }).join('');
+    const bosBtn = `<button class="sik bos ${sn && sn.sec === '-' ? 'yanlis' : ''}" data-tkm-sik="-" ${sn ? 'disabled' : ''}>Boş Bırak</button>`;
+    altHtml = `<div class="row" style="margin-top:14px;justify-content:center"><div class="siklar sik-buyuk">${sikBtns}${bosBtn}</div></div>`;
+    if (!sn) {
+      altHtml += `<div class="row" style="margin-top:10px"><button class="btn sm" id="tkatla">Atla ›</button><span class="sp"></span><span class="mut sm">Şıkkı seçince doğru/yanlış anında kontrol edilir</span></div>`;
+    } else {
+      altHtml += `<div class="cevap-kutu ${sn.ok ? 'ok' : ''}" style="margin-top:12px">
+        ${sn.ok
+          ? `<b style="color:var(--g2);font-size:15px">✅ Doğru! Cevap ${esc(dogru)}</b> <span class="mut sm">(${sn.mezun ? 'Öğrenildi listesine alındı 🌟' : sn.gun + ' gün sonra tekrar sorulacak'})</span>`
+          : `<b style="color:var(--r2);font-size:15px">❌ ${sn.sec === '-' ? 'Boş bıraktın' : `Yanlış — Senin cevabın: ${esc(sn.sec)}`}</b> &nbsp;→&nbsp; <b style="color:var(--g2);font-size:15px">🔑 Doğru Cevap: ${esc(dogru)}</b> <span class="mut sm">(Yarın tekrar karşına çıkacak)</span>`}
+        ${x.s.not ? `<div class="sm" style="margin-top:8px;color:var(--g2);white-space:pre-wrap"><b>✍ Çözümüm:</b> ${esc(x.s.not)}</div>` : ''}
+        ${x.s.cimg ? `<div class="cozum"><img src="${x.s.cimg}"></div>` : ''}
+        ${x.s.b ? `<div class="cozum">${guvenli(x.s.b)}</div>` : ''}
+        ${x.kn && (x.kn.not || x.kn.cimg) ? `<div class="sm" style="margin-top:6px;color:var(--blue)"><b>💬 Koç:</b> ${esc(x.kn.not || '')}${x.kn.cimg ? `<div class="cozum"><img src="${x.kn.cimg}"></div>` : ''}</div>` : ''}
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn sm" id="tkmgeri">↩ Elim çarptı, şıkkı değiştir</button>
+        ${sn.ok && !sn.mezun ? `<button class="btn sm" id="tkmmezun" style="border-color:rgba(46,160,90,.55);color:var(--g2)">🌟 Bunu artık çok rahat biliyorum</button>` : ''}
+        <span class="sp"></span>
+        <button class="btn pri" id="tkmsonraki" style="padding:10px 20px">${TK.i + 1 >= TK.kuyruk.length ? 'Testi Bitir ✓' : 'Sonraki Soru ›'}</button>
+      </div>`;
+    }
+  } else if (!TK.goster) {
+    altHtml = `<div class="row" style="margin-top:14px"><button class="btn sm" id="tkatla">Atla</button><span class="sp"></span><button class="btn pri" id="tkgos" style="padding:10px 18px">👁 Cevabı ve Çözümü Göster</button></div>`;
+  } else {
+    altHtml = `<div class="tkbox">
+        <div class="row" style="gap:8px;margin-bottom:6px"><span class="mut sm">Bu sorunun şık anahtarı kayıtlı değil</span></div>
+        ${x.s.not ? `<div class="sm" style="margin-top:6px;color:var(--g2);white-space:pre-wrap"><b>✍ Çözümüm:</b> ${esc(x.s.not)}</div>` : ''}
+        ${x.s.cimg ? `<div class="cozum"><img src="${x.s.cimg}"></div>` : ''}
+        ${x.s.b ? `<div class="cozum">${guvenli(x.s.b)}</div>` : ''}
+        ${x.kn && (x.kn.not || x.kn.cimg) ? `<div class="sm" style="margin-top:6px;color:var(--blue)"><b>💬 Koç:</b> ${esc(x.kn.not || '')}${x.kn.cimg ? `<div class="cozum"><img src="${x.kn.cimg}"></div>` : ''}</div>` : ''}
+      </div>
+      <div class="mut sm" style="text-align:center">Bu soruyu şimdi nasıl yaptın?</div>
+      <div class="tkbtn">
+        <button class="tky" data-tkcv="y">✗ Yine Yanlış<small>Yarın tekrar</small></button>
+        <button class="tkz" data-tkcv="z">😐 Zorlandım<small>${pZ.gun} gün sonra tekrar</small></button>
+        <button class="tkd" data-tkcv="d">✓ Doğru Çözdüm<small>${pD.gun} gün sonra tekrar</small></button>
+      </div>
+      <button class="btn" data-tkcv="m" style="width:100%;margin-top:8px;border-color:rgba(46,160,90,.55);color:var(--g2)">🌟 Bunu Artık Çok Rahat Biliyorum (Havuzdan Çıkar)</button>`;
+  }
+
   bx.innerHTML = `<div class="mh"><b style="font-size:15px">🔁 ${esc(TK.baslik)}</b><span class="chip">${TK.i + 1} / ${TK.kuyruk.length}</span><span class="sp"></span><button class="btn sm" id="tkduz">✎ Düzenle</button><button class="btn" id="tkkap">✕</button></div>
     <div class="tkprog"><i style="width:${pct}%"></i></div>
     <div class="row" style="gap:6px;margin-bottom:8px">
@@ -2149,26 +2654,12 @@ function tekrarCiz() {
       <span class="chip ${x.v === 'b' ? 'y' : 'r'}" style="${x.v === 'k' ? 'background:#6b1f2a;color:#fff' : ''}">${TURAD[x.v]}</span>
       ${x.konu ? `<span class="chip">${esc(x.konu)}</span>` : ''}
       ${kr ? `<span class="chip kr">🔥 Kronik (${tr.y}✗)</span>` : ''}
-      ${tekrarMi ? '<span class="chip y">🔄 Az önce yanlış yaptın — tekrar dene</span>' : ''}
       ${tr && (tr.d || tr.y) ? `<span class="mut sm">Geçmiş: ${tr.d}✓ ${tr.y}✗ ${trGecmisHtml(tr)}</span>` : ''}
     </div>
     ${x.s.f ? `<div class="soru">${guvenli(x.s.f)}</div>`
       : x.s.img ? `<div class="soru"><img src="${x.s.img}"></div>`
       : `<div class="tkbox" style="text-align:center"><div class="mut sm">Bu sorunun fotoğrafı yok — kaynağından açıp kağıtta çöz:</div><div style="font-size:17px;font-weight:800;margin:8px 0">${x.kitapN != null ? '📖 ' : '📝 '}${esc(x.kaynak)}</div><div style="font-size:15px;color:var(--blue);font-weight:700">${esc(x.baslik)}</div>${DILAY() ? `<label class="btn sm" style="margin-top:10px;display:inline-block">📷 Şimdi fotoğrafını ekle<input type="file" id="tkfoto" accept="image/*" hidden></label>` : ''}</div>`}
-    ${!TK.goster ? `<div class="row" style="margin-top:14px"><button class="btn sm" id="tkatla">Atla</button><span class="sp"></span><button class="btn pri" id="tkgos" style="padding:10px 18px">👁 Cevabı ve Çözümü Göster</button></div>`
-      : `<div class="tkbox">
-          <div class="row" style="gap:8px;margin-bottom:6px">${cv.c ? `<span class="chip ok" style="font-size:13px">🔑 Doğru cevap: ${esc(cv.c)}</span>` : '<span class="mut sm">Doğru cevap girilmemiş</span>'}</div>
-          ${x.s.not ? `<div class="sm" style="margin-top:6px;color:var(--g2);white-space:pre-wrap"><b>✍ Çözümüm:</b> ${esc(x.s.not)}</div>` : ''}
-          ${x.s.cimg ? `<div class="cozum"><img src="${x.s.cimg}"></div>` : ''}
-          ${x.s.b ? `<div class="cozum">${guvenli(x.s.b)}</div>` : ''}
-          ${x.kn && (x.kn.not || x.kn.cimg) ? `<div class="sm" style="margin-top:6px;color:var(--blue)"><b>💬 Koç:</b> ${esc(x.kn.not || '')}${x.kn.cimg ? `<div class="cozum"><img src="${x.kn.cimg}"></div>` : ''}</div>` : ''}
-        </div>
-        <div class="mut sm" style="text-align:center">Bu soruyu şimdi nasıl yaptın?</div>
-        <div class="tkbtn">
-          <button class="tky" data-tkcv="y">✗ Yine Yanlış<small>Yarın + seans sonu</small></button>
-          <button class="tkz" data-tkcv="z">😐 Zorlandım<small>${pZ.gun} gün sonra tekrar</small></button>
-          <button class="tkd" data-tkcv="d">✓ Doğru Çözdüm<small>${pD.gun} gün sonra tekrar</small></button>
-        </div>`}`;
+    ${altHtml}`;
   $('#modal2').classList.add('on');
   $('#tkkap').onclick = kapat;
   $('#tkduz').onclick = () => {
@@ -2186,18 +2677,58 @@ function tekrarCiz() {
     });
   };
   if ($('#tkgos')) $('#tkgos').onclick = () => { TK.goster = true; tekrarCiz(); };
-  if ($('#tkatla')) $('#tkatla').onclick = () => { TK.i++; TK.goster = false; tekrarCiz(); };
-  bx.querySelectorAll('[data-tkcv]').forEach(btn => btn.onclick = async () => {
-    const s = btn.dataset.tkcv;
-    const hsp = trSonrakiHesap(trOku(x.k), s);
-    await B.yaz([{ s: 'tekrar', k: x.k, v: hsp.v }]);
-    if (s === 'd') TK.d++;
-    else if (s === 'z') TK.z++;
-    else {
-      TK.y++;
-      if (!TK.yeniden.has(x.k)) { TK.yeniden.add(x.k); TK.kuyruk.push(x); }
+  if ($('#tkatla')) $('#tkatla').onclick = () => { TK.i++; TK.goster = false; TK.secilen = null; tekrarCiz(); };
+  if ($('#tkmsonraki')) $('#tkmsonraki').onclick = () => { TK.i++; TK.goster = false; TK.secilen = null; tekrarCiz(); };
+  if ($('#tkmgeri')) $('#tkmgeri').onclick = async () => {
+    const sn0 = TK.secilen; if (!sn0) return;
+    if (sn0.ok) TK.d = Math.max(0, TK.d - 1); else TK.y = Math.max(0, TK.y - 1);
+    const ops = [{ s: 'tekrar', k: x.k, v: sn0.onceki || null }];
+    const bgStr = dk(gunOf(new Date())), gKey = 'GUN|' + bgStr, g0 = B.get('tekrar', gKey);
+    if (g0 && g0.sonuc && g0.sonuc[x.k]) { delete g0.sonuc[x.k]; ops.push({ s: 'tekrar', k: gKey, v: g0 }); }
+    await B.yaz(ops);
+    TK.secilen = null; TK.goster = false; tekrarCiz();
+  };
+  if ($('#tkmmezun')) $('#tkmmezun').onclick = async () => {
+    const sn0 = TK.secilen; if (!sn0) return;
+    const hsp = trSonrakiHesap(sn0.onceki, 'm');
+    sn0.gun = hsp.gun; sn0.mezun = true;
+    const ops = [{ s: 'tekrar', k: x.k, v: hsp.v }];
+    const bgStr = dk(gunOf(new Date())), gKey = 'GUN|' + bgStr, g0 = B.get('tekrar', gKey);
+    if (g0 && g0.sonuc && g0.sonuc[x.k]) { g0.sonuc[x.k].gun = hsp.gun; g0.sonuc[x.k].mezun = true; ops.push({ s: 'tekrar', k: gKey, v: g0 }); }
+    await B.yaz(ops);
+    toast('🌟 Öğrenildi listesine alındı!'); tekrarCiz();
+  };
+  bx.querySelectorAll('[data-tkm-sik]').forEach(btn => btn.onclick = async () => {
+    const sec = btn.dataset.tkmSik, ok = sec === dogru, onceki = trOku(x.k);
+    const hsp = trSonrakiHesap(onceki, ok ? 'd' : 'y');
+    const ops = [{ s: 'tekrar', k: x.k, v: hsp.v }];
+    const bgStr = dk(gunOf(new Date())), gKey = 'GUN|' + bgStr, g0 = B.get('tekrar', gKey);
+    if (g0 && Array.isArray(g0.sorular) && g0.sorular.includes(x.k)) {
+      g0.sonuc = Object.assign({}, g0.sonuc || {}, { [x.k]: { sec, dogru, ok, gun: hsp.gun, onceki } });
+      if (g0.secim) delete g0.secim[x.k];
+      ops.push({ s: 'tekrar', k: gKey, v: g0 });
     }
-    TK.i++; TK.goster = false; tekrarCiz();
+    await B.yaz(ops);
+    if (ok) TK.d++; else TK.y++;
+    TK.secilen = { sec, dogru, ok, gun: hsp.gun, onceki };
+    TK.goster = true;
+    tekrarCiz();
+  });
+  bx.querySelectorAll('[data-tkcv]').forEach(btn => btn.onclick = async () => {
+    const s = btn.dataset.tkcv, onceki = trOku(x.k);
+    const hsp = trSonrakiHesap(onceki, s);
+    const ops = [{ s: 'tekrar', k: x.k, v: hsp.v }];
+    const bgStr = dk(gunOf(new Date())), gKey = 'GUN|' + bgStr, g0 = B.get('tekrar', gKey);
+    if (g0 && Array.isArray(g0.sorular) && g0.sorular.includes(x.k)) {
+      const ok = s === 'd' || s === 'm';
+      g0.sonuc = Object.assign({}, g0.sonuc || {}, { [x.k]: { sec: ok ? '✓' : '-', dogru: '', ok, gun: hsp.gun, onceki } });
+      ops.push({ s: 'tekrar', k: gKey, v: g0 });
+    }
+    await B.yaz(ops);
+    if (s === 'd' || s === 'm') TK.d++;
+    else if (s === 'z') TK.z++;
+    else TK.y++;
+    TK.i++; TK.goster = false; TK.secilen = null; tekrarCiz();
   });
 }
 
@@ -2576,11 +3107,49 @@ function cizOdevler() {
 async function pdfIndir() {
   try { if (!window.html2pdf) await scriptYukle('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'); }
   catch (e) { toast('PDF aracı yüklenemedi (internet gerekiyor).'); return; }
+  const hazirSayfalar = [...document.querySelectorAll('#app .baski-sayfa')];
+  if (hazirSayfalar.length) {
+    toast('PDF hazırlanıyor…');
+    const k = document.createElement('div');
+    k.className = 'pdfkap';
+    const basEl = hazirSayfalar[0].querySelector('.baski-baslik');
+    const bas = (basEl && basEl.textContent) || ('Gunluk-Hata-Testi-' + dk(gunOf(new Date())));
+    hazirSayfalar.forEach((sf, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'pdfsayfa';
+      const kl = sf.cloneNode(true);
+      kl.querySelectorAll('.noprint,button,input,label.noprint,details').forEach(x => x.remove());
+      wrap.appendChild(kl);
+      k.appendChild(wrap);
+      if (idx < hazirSayfalar.length - 1) {
+        const br = document.createElement('div'); br.className = 'html2pdf__page-break';
+        k.appendChild(br);
+      }
+    });
+    const gizli = document.createElement('div');
+    gizli.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none';
+    gizli.appendChild(k);
+    document.body.appendChild(gizli);
+    try {
+      await Promise.all([...k.querySelectorAll('img')].map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; })));
+      await html2pdf().set({
+        margin: [7, 8, 7, 8],
+        filename: bas.split('·')[0].trim().replace(/[^\wçğıöşüÇĞİÖŞÜ ]+/g, '').replace(/\s+/g, '-') + '-' + dk(gunOf(new Date())) + '.pdf',
+        image: { type: 'jpeg', quality: .92 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['legacy'] }
+      }).from(k).save();
+      toast('PDF indirildi.');
+    } catch (e) { toast('PDF oluşturulamadı: ' + e.message); }
+    finally { gizli.remove(); }
+    return;
+  }
   const parcalar = [...document.querySelectorAll('#app .baski-baslik, #app .pq:not(.basma), #app .notk, #app .cevapanahtar')];
   if (!parcalar.length) { toast('İndirilecek bir şey yok.'); return; }
   const bas = (parcalar.find(p => p.classList.contains('baski-baslik')) || {}).textContent || 'YKS';
   toast('PDF hazırlanıyor…');
-  // Olcum icin ekrandan gizli ama gercek genislikte kapsayici: kartlar ve Cevap Anahtari basligi sayfa ortasinda asla bolunmesin
+  // Olcum icin ekrandan gizli ama gercek genislikte kapsayici: her sayfada en fazla 2 soru (.pq)
   const olc = document.createElement('div');
   olc.className = 'pdfkap';
   olc.style.cssText = 'position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none';
@@ -2592,33 +3161,34 @@ async function pdfIndir() {
   });
   document.body.appendChild(olc);
   try {
-    // Tum gorseller yuklensin ki yukseklikler kesin olsun
     await Promise.all([...olc.querySelectorAll('img')].map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; })));
     const pageW = olc.getBoundingClientRect().width || 733;
-    const maxH = Math.floor(pageW * (276 / 194)); // A4 ic yukseklik (297 - 8 - 10 - 3mm guvenlik)
+    const maxH = Math.floor(pageW * (276 / 194));
     const k = document.createElement('div');
     k.className = 'pdfkap';
     let cur = document.createElement('div'); cur.className = 'pdfsayfa';
-    let curH = 0;
+    let curH = 0, curPq = 0;
     const yeniSayfa = () => {
       if (!cur.childNodes.length) return;
       k.appendChild(cur);
       const br = document.createElement('div'); br.className = 'html2pdf__page-break';
       k.appendChild(br);
       cur = document.createElement('div'); cur.className = 'pdfsayfa';
-      curH = 0;
+      curH = 0; curPq = 0;
     };
     klonlar.forEach(c => {
       const h = Math.ceil(c.getBoundingClientRect().height) + 10;
+      const isPq = c.classList.contains('pq');
       if (c.classList.contains('cevapanahtar')) {
         yeniSayfa();
         cur.appendChild(c);
         curH = h;
         return;
       }
-      if (curH > 0 && curH + h > maxH) yeniSayfa();
+      if ((isPq && curPq >= 2) || (curH > 0 && curH + h > maxH)) yeniSayfa();
       cur.appendChild(c);
       curH += h;
+      if (isPq) curPq++;
     });
     if (cur.childNodes.length) k.appendChild(cur);
     olc.remove();
